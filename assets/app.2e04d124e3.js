@@ -1,0 +1,1584 @@
+
+    function openPolicy(type) {
+        const modal = document.getElementById('policy-' + type);
+        if (modal) {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+    function closePolicy(type) {
+        const modal = document.getElementById('policy-' + type);
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    }
+    document.querySelectorAll('.policy-modal').forEach(function(modal) {
+        modal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.policy-modal.active').forEach(function(modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+    });
+
+    const V4_IMAGES = {"https://i.ibb.co/21csQg0p/Chat-GPT-Image-22-18-25-17-thg-7-2026.png":"/assets/media/cf115c367bf19c.webp","https://i.ibb.co/4ZP1M9Hy/nemthangloichinhhang-vn-cstn-susu-original-cao-su-thien-nhien-1.png":"/assets/media/053d677e0a4006.webp","https://i.ibb.co/4zgnWqz/Elegant-Pastel-Bedroom-Mattress-Retreat.png":"/assets/media/6df78b2ed09710.webp","https://i.ibb.co/B51cqgnt/Chat-GPT-Image-10-57-49-17-thg-6-2026-1.webp":"/assets/media/e754a8f2c0230b.webp","https://i.ibb.co/BH36N924/50c53038-1c73-46fb-89b8-4a6348563986.jpg":"/assets/media/9739a13ab34a58.webp","https://i.ibb.co/DjmcrVB/3-18-1.jpg":"/assets/media/bed951ad23d753.webp","https://i.ibb.co/FbfcrSsH/7269-dem-lo-xo-tui-cuon-vimatt-elan-1.png":"/assets/media/41d51f611be461.webp","https://i.ibb.co/JW4WnFTs/7591d458-d670-409c-81dc-fabb969344fd.jpg":"/assets/media/a01122a4ddb72b.webp","https://i.ibb.co/LXspK69t/b99a3798-7b51-494e-80f2-5a7cb0f5ceb6.png":"/assets/media/59aa4e42c0c50f.webp","https://i.ibb.co/NgNB0tnR/1126-topper-nem-da-nang.jpg":"/assets/media/717942576723e5.webp","https://i.ibb.co/Pz5WQb8J/everon.jpg":"/assets/media/5f96eab184f7c0.webp","https://i.ibb.co/Pzj7G7NL/4f7ef563ece16dbf34f0.jpg":"/assets/media/94845ee16f82bd.webp","https://i.ibb.co/Q7sZgRNQ/nem-cao-su-thien-nhien-friendly-dong-phu-1-1.jpg":"/assets/media/a28cddc0abfe6b.webp","https://i.ibb.co/QvRr3RVS/5-3.jpg":"/assets/media/7c8310ae590e27.webp","https://i.ibb.co/SDBk2g6w/bfdb34f8-2632-478f-a56f-93fa242ed714.jpg":"/assets/media/d7f54c261a5d10.webp","https://i.ibb.co/bMpBKPFF/nem-lo-xo-tui-karina-nem-uu-viet.png":"/assets/media/badd9302a6ad45.webp","https://i.ibb.co/dJ7JD98q/nem-cao-su-unique-5-1.jpg":"/assets/media/00d60a2725c280.webp","https://i.ibb.co/fGGDhxYG/Chat-GPT-Image-Jul-29-2026-03-19-31-PM.png":"/assets/media/e170b34de57866.webp","https://i.ibb.co/gZfzzK6f/a0ec5640-609d-436a-a21c-0b5cb53742b2.jpg":"/assets/media/2a3822cb2cbd91.webp","https://i.ibb.co/m5LJs5B9/7a2a4fc5-9eda-4f13-8a18-bad94a016a67.jpg":"/assets/media/487b519ec359ac.webp","https://i.ibb.co/nqHhmggT/diamond.jpg":"/assets/media/dabc491b05acd8.webp","https://i.ibb.co/pjgp9Wbt/Untitled.png":"/assets/media/5ea8239474e703.webp","https://i.ibb.co/pvR7j6Jt/csn-thangloi.jpg":"/assets/media/ded879f549deab.webp","https://i.ibb.co/sp3gDy4v/62-bao-ve-nem-chong-tham-da-nang.jpg":"/assets/media/56200bba93c700.webp","https://i.ibb.co/zTvPP7JC/da5ce066-b480-4e73-aa65-dd5c0c978915.jpg":"/assets/media/b6b67d75ecae14.webp","https://i.ibb.co/zW9TWT9v/Nem-CSTN-Lien-A-Classic-1.jpg":"/assets/media/8ab63d8077e046.webp"};
+    const V43_THUMBS = {"https://i.ibb.co/21csQg0p/Chat-GPT-Image-22-18-25-17-thg-7-2026.png":"/assets/media/cf115c367bf19c-480.webp","https://i.ibb.co/4ZP1M9Hy/nemthangloichinhhang-vn-cstn-susu-original-cao-su-thien-nhien-1.png":"/assets/media/053d677e0a4006-480.webp","https://i.ibb.co/4zgnWqz/Elegant-Pastel-Bedroom-Mattress-Retreat.png":"/assets/media/6df78b2ed09710-480.webp","https://i.ibb.co/B51cqgnt/Chat-GPT-Image-10-57-49-17-thg-6-2026-1.webp":"/assets/media/e754a8f2c0230b-480.webp","https://i.ibb.co/BH36N924/50c53038-1c73-46fb-89b8-4a6348563986.jpg":"/assets/media/9739a13ab34a58-480.webp","https://i.ibb.co/DjmcrVB/3-18-1.jpg":"/assets/media/bed951ad23d753-480.webp","https://i.ibb.co/FbfcrSsH/7269-dem-lo-xo-tui-cuon-vimatt-elan-1.png":"/assets/media/41d51f611be461-480.webp","https://i.ibb.co/JW4WnFTs/7591d458-d670-409c-81dc-fabb969344fd.jpg":"/assets/media/a01122a4ddb72b-480.webp","https://i.ibb.co/LXspK69t/b99a3798-7b51-494e-80f2-5a7cb0f5ceb6.png":"/assets/media/59aa4e42c0c50f-480.webp","https://i.ibb.co/NgNB0tnR/1126-topper-nem-da-nang.jpg":"/assets/media/717942576723e5-480.webp","https://i.ibb.co/Pz5WQb8J/everon.jpg":"/assets/media/5f96eab184f7c0-480.webp","https://i.ibb.co/Pzj7G7NL/4f7ef563ece16dbf34f0.jpg":"/assets/media/94845ee16f82bd-480.webp","https://i.ibb.co/Q7sZgRNQ/nem-cao-su-thien-nhien-friendly-dong-phu-1-1.jpg":"/assets/media/a28cddc0abfe6b-480.webp","https://i.ibb.co/QvRr3RVS/5-3.jpg":"/assets/media/7c8310ae590e27-480.webp","https://i.ibb.co/SDBk2g6w/bfdb34f8-2632-478f-a56f-93fa242ed714.jpg":"/assets/media/d7f54c261a5d10-480.webp","https://i.ibb.co/bMpBKPFF/nem-lo-xo-tui-karina-nem-uu-viet.png":"/assets/media/badd9302a6ad45-480.webp","https://i.ibb.co/dJ7JD98q/nem-cao-su-unique-5-1.jpg":"/assets/media/00d60a2725c280-480.webp","https://i.ibb.co/fGGDhxYG/Chat-GPT-Image-Jul-29-2026-03-19-31-PM.png":"/assets/media/e170b34de57866-480.webp","https://i.ibb.co/gZfzzK6f/a0ec5640-609d-436a-a21c-0b5cb53742b2.jpg":"/assets/media/2a3822cb2cbd91-480.webp","https://i.ibb.co/m5LJs5B9/7a2a4fc5-9eda-4f13-8a18-bad94a016a67.jpg":"/assets/media/487b519ec359ac-480.webp","https://i.ibb.co/nqHhmggT/diamond.jpg":"/assets/media/dabc491b05acd8-480.webp","https://i.ibb.co/pjgp9Wbt/Untitled.png":"/assets/media/5ea8239474e703-480.webp","https://i.ibb.co/pvR7j6Jt/csn-thangloi.jpg":"/assets/media/ded879f549deab-480.webp","https://i.ibb.co/sp3gDy4v/62-bao-ve-nem-chong-tham-da-nang.jpg":"/assets/media/56200bba93c700-480.webp","https://i.ibb.co/zTvPP7JC/da5ce066-b480-4e73-aa65-dd5c0c978915.jpg":"/assets/media/b6b67d75ecae14-480.webp","https://i.ibb.co/zW9TWT9v/Nem-CSTN-Lien-A-Classic-1.jpg":"/assets/media/8ab63d8077e046-480.webp"};
+    function displayThumb(url){return Object.hasOwn(V43_THUMBS,url)?V43_THUMBS[url]:displayImage(url);}
+    // Broken original images get a neutral, explicitly marked placeholder, never a substitute product.
+    const missingImage='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDUwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCIgZmlsbD0iI2YxZWVlNyIvPjx0ZXh0IHg9IjMwMCIgeT0iMjI1IiBmb250LXNpemU9IjI0IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzUyNjg1YiI+4bqibmggY2jGsGEgdOG6o2kgxJHGsOG7o2M8L3RleHQ+PC9zdmc+';
+    function imageFallback(img){
+      if(img.dataset.fallback==='1')return;
+      img.dataset.fallback='1'; img.removeAttribute('srcset');img.src=missingImage;
+      if(!img.alt)img.alt='Ảnh chưa tải được';
+    }
+    document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.getAttribute('src'))imageFallback(e.target);},true);
+    document.querySelectorAll('img[src]').forEach(img=>{if(img.complete&&!img.naturalWidth)imageFallback(img);});
+
+    function displayImage(url){return Object.hasOwn(V4_IMAGES,url)?V4_IMAGES[url]:url;}
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwvwzorl';
+    const PHONE_NUMBER = "0905513984";
+    function discountedPrice(original, percent) { return Math.round(original * (100 - percent) / 100 / 1000) * 1000; }
+
+    function normalizePhone(raw) {
+        let p = String(raw || '').replace(/[\s.\-()]/g, '');
+        if (p.startsWith('+84')) p = '0' + p.slice(3);
+        else if (/^84\d{9,10}$/.test(p)) p = '0' + p.slice(2);
+        return p;
+    }
+    const PHONE_REGEX = /^0\d{9,10}$/;
+
+    function removeDiacritics(str) {
+        return String(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+    }
+    function normText(str) { return removeDiacritics(str).toLowerCase(); }
+
+    const productsDB = {
+        "van-thanh": {
+            name: "NỆM CSTN VẠN THÀNH",
+            desc: "Nệm cao su thiên nhiên Vạn Thành được sản xuất từ mủ cao su nguyên chất, giúp kháng khuẩn tự nhiên, ngăn ngừa nấm mốc và các tác nhân gây dị ứng. Với cấu trúc đàn hồi vượt trội, sản phẩm nâng đỡ cột sống tối ưu, mang lại giấc ngủ sâu và thoải mái. Thoáng khí tốt, không bí bách, phù hợp với mọi Khách Hàng, đặc biệt là người lớn tuổi và trẻ nhỏ. Giảm ngay 22%.",
+            img: "https://i.ibb.co/dJ7JD98q/nem-cao-su-unique-5-1.jpg",
+            oldPrices: { "1m x 2m x 10cm":9910000,"1m2 x 2m x 10cm":11300000,"1m4 x 2m x 10cm":13070000,"1m6 x 2m x 10cm":14340000,"1m8 x 2m x 10cm":16150000,"2m x 2m x 10cm":18530000 },
+            discountPercent: 22, category: "cao-su-thien-nhien", slug: "van-thanh",
+            keywords: ["cao su thiên nhiên", "nệm cao su", "cao su tự nhiên", "kháng khuẩn", "thoáng khí", "nâng đỡ cột sống"]
+        },
+        "dong-phu": {
+            name: "NỆM CSTN ĐỒNG PHÚ",
+            desc: "Nệm cao su thiên nhiên Đồng Phú dòng Friendly được chiết xuất từ mủ cao su tự nhiên tinh khiết, mang lại sự êm ái, mềm mại nhưng vẫn đảm bảo độ nâng đỡ cần thiết. Bề mặt nệm thoáng khí, không gây bí nhiệt, giúp bạn duy trì giấc ngủ liên tục và sâu giấc. Đặc biệt, sản phẩm có độ bền cao, ít bị xẹp lún theo thời gian. Ưu đãi giảm 28% – quá hời để sở hữu.",
+            img: "https://i.ibb.co/Q7sZgRNQ/nem-cao-su-thien-nhien-friendly-dong-phu-1-1.jpg",
+            oldPrices: { "1m x 2m x 10cm":9250000,"1m2 x 2m x 10cm":10300000,"1m4 x 2m x 10cm":11950000,"1m6 x 2m x 10cm":13550000,"1m8 x 2m x 10cm":15350000,"2m x 2m x 10cm":17450000,"2m2 x 2m x 10cm":19050000 },
+            discountPercent: 28, category: "cao-su-thien-nhien", slug: "dong-phu",
+            keywords: ["cao su thiên nhiên", "friendly", "êm ái", "bền bỉ", "thoáng khí"]
+        },
+        "lien-a": {
+            name: "NỆM CSTN LIÊN Á",
+            desc: "Nệm cao su thiên nhiên Liên Á Classic là lựa chọn hoàn hảo cho những ai yêu thích sự nguyên chất và an toàn. Với 100% mủ cao su tự nhiên, nệm có độ đàn hồi lý tưởng, hỗ trợ cột sống và các khớp xương, giảm áp lực khi nằm. Đặc tính không gây dị ứng, không mùi hóa chất, rất thân thiện với làn da nhạy cảm. Được giảm 16%, đây là cơ hội tốt để nâng cấp giấc ngủ của bạn.",
+            img: "https://i.ibb.co/zW9TWT9v/Nem-CSTN-Lien-A-Classic-1.jpg",
+            oldPrices: { "1m0 x 2m x 10cm":9990000,"1m2 x 2m x 10cm":11190000,"1m4 x 2m x 10cm":12890000,"1m6 x 2m x 10cm":14290000,"1m8 x 2m x 10cm":16390000,"2m x 2m x 10cm":20490000,"2m x 2m2 x 10cm":24290000 },
+            discountPercent: 16, category: "cao-su-thien-nhien", slug: "lien-a",
+            keywords: ["cao su thiên nhiên", "nguyên chất", "đàn hồi", "không dị ứng"]
+        },
+        "thang-loi": {
+            name: "NỆM CSTN THẮNG LỢI",
+            desc: "Nệm cao su thiên nhiên Thắng Lợi thuộc dòng cao cấp với mật độ cao su dày đặc, mang lại độ cứng vừa phải và khả năng nâng đỡ tuyệt vời. Sản phẩm được thiết kế để phân tán trọng lực cơ thể, giúp giảm đau lưng và căng cơ sau một ngày làm việc. Chất liệu cao su tự nhiên giúp điều hòa nhiệt độ, mát mẻ vào mùa hè và ấm áp vào mùa đông. Bền bỉ theo thời gian, giảm giá sốc 40% – đừng bỏ lỡ!",
+            img: "https://i.ibb.co/4ZP1M9Hy/nemthangloichinhhang-vn-cstn-susu-original-cao-su-thien-nhien-1.png",
+            oldPrices: { "1m0 x 2m x 10cm":12333000,"1m2 x 2m x 10cm":12833000,"1m4 x 2m x 10cm":13917000,"1m6 x 2m x 10cm":15000000,"1m8 x 2m x 10cm":17083000 },
+            discountPercent: 40, category: "cao-su-thien-nhien", slug: "thang-loi",
+            keywords: ["cao su thiên nhiên", "cao cấp", "siêu bền", "điều hòa nhiệt độ"]
+        },
+        "png": {
+            name: "NỆM CSTN PNG",
+            desc: "Nệm cao su thiên nhiên PNG được sản xuất từ nguồn mủ cao su thiên nhiên chất lượng cao trong nước, đáp ứng tiêu chuẩn khắt khe về an toàn sức khỏe. Sản phẩm có độ đàn hồi tốt, khả năng nâng đỡ vượt trội, giúp giảm áp lực lên cột sống và các khớp xương. Bề mặt thoáng khí, không gây bí nhiệt, kháng khuẩn tự nhiên và không gây dị ứng. Đặc biệt, nệm có độ bền cao, ít bị xẹp lún theo thời gian, mang lại giấc ngủ thoải mái và bền bỉ. Giảm ngay 25%, cơ hội sở hữu sản phẩm chất lượng với giá ưu đãi.",
+            img: "https://i.ibb.co/DjmcrVB/3-18-1.jpg",
+            oldPrices: { "1m6 x 2m x 10cm":9888000, "1m8 x 2m x 10cm":10900000 },
+            discountPercent: 25, category: "cao-su-thien-nhien", slug: "png",
+            keywords: ["cao su thiên nhiên", "trong nước", "đàn hồi", "bền bỉ", "kháng khuẩn"]
+        },
+        "csn-thang-loi": {
+            name: "NỆM CAO SU TỔNG HỢP CSN THẮNG LỢI",
+            desc: "Nệm cao su tổng hợp CSN Thắng Lợi được sản xuất từ hợp chất cao su chất lượng cao, mang lại độ đàn hồi tốt và khả năng chịu lực vượt trội. Với cấu trúc đặc khít, nệm có độ cứng vừa phải, hỗ trợ cột sống và phân tán áp lực hiệu quả. Sản phẩm có nhiều độ dày 10cm, 15cm, 20cm để bạn lựa chọn, phù hợp với nhiều nhu cầu sử dụng khác nhau. Bề mặt thoáng khí, không gây bí nhiệt, dễ vệ sinh. Đặc biệt, với mức giảm lên đến 55%, đây là giải pháp tiết kiệm và chất lượng cho mọi gia đình.",
+            img: "https://i.ibb.co/pvR7j6Jt/csn-thangloi.jpg",
+            oldPrices: { "1m0 x 2m x 10cm":3500000,"1m2 x 2m x 10cm":3722000,"1m4 x 2m x 10cm":3944000,"1m6 x 2m x 10cm":4167000,"1m8 x 2m x 10cm":4611000, "1m0 x 2m x 15cm":4944000,"1m2 x 2m x 15cm":5167000,"1m4 x 2m x 15cm":5389000,"1m6 x 2m x 15cm":5611000,"1m8 x 2m x 15cm":6056000, "1m0 x 2m x 20cm":6167000,"1m2 x 2m x 20cm":6389000,"1m4 x 2m x 20cm":6611000,"1m6 x 2m x 20cm":6833000,"1m8 x 2m x 20cm":7278000 },
+            discountPercent: 55, category: "cao-su-tong-hop", slug: "csn-thang-loi",
+            keywords: ["cao su tổng hợp", "thắng lợi", "chất lượng cao", "độ dày đa dạng"]
+        },
+        "diamond": {
+            name: "NỆM CAO SU TỔNG HỢP DIAMOND",
+            desc: "Nệm cao su tổng hợp Diamond được sản xuất từ công nghệ hiện đại, kết hợp giữa độ đàn hồi và độ cứng lý tưởng. Sản phẩm mang lại cảm giác êm ái nhưng vẫn có khả năng nâng đỡ tốt, giúp giảm đau mỏi và căng thẳng sau ngày dài. Với nhiều kích thước và độ dày đa dạng (10cm, 15cm, 20cm), Diamond phù hợp với mọi không gian phòng ngủ. Chất liệu cao su tổng hợp cao cấp giúp sản phẩm bền bỉ, chống ẩm mốc và ít bị biến dạng. Giảm giá 50% – cơ hội vàng để nâng cấp giấc ngủ của bạn.",
+            img: "https://i.ibb.co/nqHhmggT/diamond.jpg",
+            oldPrices: { "1m0 x 2m x 10cm":3560000,"1m2 x 2m x 10cm":3760000,"1m4 x 2m x 10cm":3960000,"1m6 x 2m x 10cm":4160000,"1m8 x 2m x 10cm":4360000, "1m0 x 2m x 15cm":4140000,"1m2 x 2m x 15cm":4480000,"1m4 x 2m x 15cm":4820000,"1m6 x 2m x 15cm":5160000,"1m8 x 2m x 15cm":5640000, "1m0 x 2m x 20cm":5160000,"1m2 x 2m x 20cm":5560000,"1m4 x 2m x 20cm":5960000,"1m6 x 2m x 20cm":6360000,"1m8 x 2m x 20cm":6900000 },
+            discountPercent: 50, category: "cao-su-tong-hop", slug: "diamond",
+            keywords: ["cao su tổng hợp", "diamond", "đàn hồi", "bền bỉ"]
+        },
+        "comfort": {
+            name: "NỆM FOAM CAO CẤP COMFORT",
+            desc: `Nệm Foam Cao Cấp Comfort là sự kết hợp hoàn hảo giữa công nghệ vật liệu hiện đại và thiết kế tinh tế, mang đến cho bạn một không gian nghỉ dưỡng đích thực ngay tại nhà.<br><br><strong>Những ưu điểm vượt trội:</strong><br>- <strong>Lõi nệm vững chắc:</strong> Được cấu tạo từ mút ép (foam ép) tỉ trọng cao, mang lại khả năng nâng đỡ cơ thể tối ưu, phân tán áp lực hiệu quả và đặc biệt không lo bị xẹp lún theo thời gian.<br>- <strong>Thiết kế 2 lớp áo nệm độc đáo:</strong><br>&nbsp;&nbsp;&nbsp;&nbsp;+ <i>Lớp áo trong cùng:</i> Ôm sát lõi nệm, đóng vai trò như một tấm khiên vững chắc bảo vệ nệm khỏi bụi bẩn, tăng tuổi thọ sản phẩm.<br>&nbsp;&nbsp;&nbsp;&nbsp;+ <i>Lớp áo ngoài cùng:</i> Được may từ chất liệu vải gấm cao cấp, không chỉ mang lại vẻ ngoài xa hoa, quý phái mà còn cực kỳ thoáng khí. Bề mặt vải mềm mại, mát mẻ, giúp làn da luôn dễ chịu, không gây bí bách.<br>- <strong>Trải nghiệm tuyệt vời:</strong> Độ đàn hồi tốt cùng bề mặt vải gấm thoáng khí giúp bạn chìm vào giấc ngủ sâu, êm ái và tràn đầy năng lượng mỗi sáng thức giấc.`,
+            img: "https://i.ibb.co/4zgnWqz/Elegant-Pastel-Bedroom-Mattress-Retreat.png",
+            oldPrices: { "1m0 x 2m x 10cm": 2720000, "1m2 x 2m x 10cm": 2850000, "1m4 x 2m x 10cm": 3000000, "1m6 x 2m x 10cm": 3190000, "1m8 x 2m x 10cm": 3540000, "2m x 2m x 10cm": 3940000, "2m2 x 2m x 10cm": 4360000 },
+            discountPercent: 15, category: "cao-su-tong-hop", slug: "comfort",
+            keywords: ["foam", "cao su tổng hợp", "comfort", "mút ép", "vải gấm"]
+        },
+        "everon": {
+            name: "NỆM BÔNG ÉP EVERON (HÀN QUỐC)",
+            desc: "Nệm bông ép Everon là sản phẩm mang thương hiệu Hàn Quốc, được sản xuất trên dây chuyền công nghệ tiên tiến, đảm bảo chất lượng vượt trội. Lõi bông ép có mật độ cao, tạo độ cứng vừa phải, hỗ trợ cột sống và giảm áp lực lên các khớp xương. Bề mặt thoáng khí, không bí bách, thích hợp cho mọi đối tượng, kể cả trẻ em và người cao tuổi. Sản phẩm có độ bền tốt, ít bị xẹp lún, dễ dàng vệ sinh và bảo quản. Giảm ngay 21%, sở hữu ngay nệm chất lượng Hàn Quốc với giá ưu đãi.",
+            img: "https://i.ibb.co/Pz5WQb8J/everon.jpg",
+            oldPrices: { "1m0 x 2m x 9cm":2990000,"1m2 x 2m x 9cm":3590000,"1m4 x 2m x 9cm":4190000,"1m6 x 2m x 9cm":4290000,"1m8 x 2m x 9cm":4690000 },
+            discountPercent: 21, category: "bong-ep", slug: "everon",
+            keywords: ["bông ép", "everon", "hàn quốc", "thoáng khí", "cao cấp"]
+        },
+        "seoul": {
+            name: "NỆM BÔNG ÉP SEOUL",
+            desc: "Nệm bông ép Seoul được làm từ bông ép cao cấp, có độ đàn hồi và độ cứng vừa phải, mang lại cảm giác thoải mái và dễ chịu. Sản phẩm đặc biệt chống xẹp lún, giữ form dáng lâu dài, rất thích hợp cho người dùng có nhu cầu nằm lâu hoặc cần hỗ trợ cột sống. Với thiết kế gọn nhẹ, dễ dàng di chuyển và lắp đặt, Seoul là lựa chọn lý tưởng cho phòng ngủ, phòng trọ hay khách sạn. Giá thành hợp lý, lại được giảm đến 44%, bạn sẽ không phải đắn đo khi chọn mua.",
+            img: "https://i.ibb.co/B51cqgnt/Chat-GPT-Image-10-57-49-17-thg-6-2026-1.webp",
+            oldPrices: { "1m0 x 2m x 9cm":3200000,"1m2 x 2m x 9cm":3600000,"1m4 x 2m x 9cm":4000000,"1m6 x 2m x 9cm":4400000,"1m8 x 2m x 9cm":4800000 },
+            discountPercent: 44, category: "bong-ep", slug: "seoul",
+            keywords: ["bông ép", "seoul", "chống xẹp lún", "gọn nhẹ"]
+        },
+        "karina": {
+            name: "NỆM LÒ XO TÚI KARINA",
+            desc: "Nệm lò xo túi Karina với thiết kế sang trọng, kết hợp hài hòa giữa phong cách Á và Âu, không chỉ mang đến cho bạn giấc ngủ tuyệt vời, nệm còn giúp trang trí tinh tế cho căn phòng ngủ của bạn.<br><br><strong>Những điểm nổi bật của nệm lò xo túi Karina</strong><br>- <strong>Lò xo túi độc lập:</strong> Dù thuộc phân khúc nệm lò xo túi phổ thông nhưng nệm Karina vẫn được Nệm Ưu Việt sử dụng khung lò xo kết cấu dạng túi IPS 2.0 độc lập, loại khung lò xo nệm hiện đại nhất hiện nay với nhiều ưu điểm vượt trội.<br>- <strong>Chất liệu bề mặt đàn hồi cao:</strong> Lớp lót trên bề mặt nệm lò xo túi Karina sử dụng chất liệu Foam Ép hợp tỷ trọng cao lên đến 85kg/m3, giúp tấm nệm có độ đàn hồi cao, mang lại cảm giác mềm mại, êm ái và thoải mái cho người nằm, chất liệu còn có độ cứng cáp và bền bỉ tốt.<br>- <strong>Ngoại quan thẩm mỹ:</strong> Nệm sở hữu chiều cao đến 22cm, cùng thiết kế 2 viền áo nệm được may bằng vải Valize hoa văn đẹp mắt cùng đường may tinh tế, những thiết kế tỉ mỉ này đã mang đến một ngoại quan thẩm mỹ và sang trọng cho nệm lò xo túi Karina của Nệm Ưu Việt, một trong những yếu tố người tiêu dùng rất quan tâm khi lựa chọn mua nệm lò xo túi.<br>- <strong>Áo nệm mềm mại:</strong> Không chỉ giúp mang đến tính thẩm mỹ cho tấm nệm, áo nệm vải Valize khi may còn được chần foam tỉ trọng cao giúp gia tăng độ êm ái cho nệm Karina.<br>- <strong>Bảo hành 10 năm.</strong>",
+            img: "https://i.ibb.co/bMpBKPFF/nem-lo-xo-tui-karina-nem-uu-viet.png",
+            oldPrices: { "1m0 x 2m x 22cm": 4551000, "1m2 x 2m x 22cm": 5227000, "1m4 x 2m x 22cm": 5805000, "1m6 x 2m x 22cm": 6562000, "1m8 x 2m x 22cm": 7358000, "2m x 2m x 22cm": 8052000 },
+            discountPercent: 18, category: "lo-xo-tui", slug: "karina",
+            keywords: ["lò xo túi", "karina", "nệm ưu việt", "bảo hành 10 năm"]
+        },
+        "platinum": {
+            name: "NỆM LÒ XO TÚI PLATINUM",
+            desc: "Nệm lò xo túi Platinum nổi bật với công nghệ lò xo túi độc lập, từng lò xo được bọc trong túi vải riêng, giúp giảm thiểu tiếng ồn và chống rung lắc khi người nằm trở mình. Nhờ đó, giấc ngủ của bạn sẽ không bị gián đoạn. Lớp đệm mút bên trên tạo cảm giác êm ái, thoáng khí, nâng đỡ cơ thể tốt. Sản phẩm được bảo hành lên đến 10 năm, thể hiện sự tin tưởng về chất lượng. Giảm giá 18%, đây là giải pháp lý tưởng cho những ai muốn trải nghiệm giấc ngủ công nghệ cao.",
+            img: "https://i.ibb.co/pjgp9Wbt/Untitled.png",
+            oldPrices: { "1m0 x 2m x 22cm":5137000,"1m2 x 2m x 22cm":5916000,"1m4 x 2m x 22cm":6711000,"1m6 x 2m x 22cm":7523000,"1m8 x 2m x 22cm":8432000 },
+            discountPercent: 18, category: "lo-xo-tui", slug: "platinum",
+            keywords: ["lò xo túi", "platinum", "độc lập", "bảo hành 10 năm", "không tiếng ồn"]
+        },
+        "elan": {
+            name: "NỆM LÒ XO TÚI ELAN",
+            desc: "Nệm lò xo túi Elan với công nghệ lò xo túi hiện đại, được cuộn hộp tiện lợi, dễ vận chuyển và lắp đặt. Hệ thống lò xo độc lập mang lại sự êm ái, không gây tiếng ồn, phù hợp với cặp đôi hoặc người ngủ nhạy cảm. Bề mặt nệm được phủ lớp vải thoáng khí, mềm mại, tạo cảm giác dễ chịu khi nằm. Độ bền cao, bảo hành lâu dài, Elan xứng đáng là người bạn đồng hành tin cậy cho giấc ngủ. Giảm ngay 30%, hãy trải nghiệm sự khác biệt ngay hôm nay.",
+            img: "https://i.ibb.co/FbfcrSsH/7269-dem-lo-xo-tui-cuon-vimatt-elan-1.png",
+            oldPrices: { "1m0 x 2m x 22cm":6260000,"1m2 x 2m x 22cm":6520000,"1m4 x 2m x 22cm":6860000,"1m6 x 2m x 22cm":7210000,"1m8 x 2m x 22cm":7780000 },
+            discountPercent: 30, category: "lo-xo-tui", slug: "elan",
+            keywords: ["lò xo túi", "elan", "cuộn hộp", "êm ái"]
+        },
+        "celina": {
+            name: "NỆM LÒ XO TÚI CELINA",
+            desc: "Nệm lò xo túi Celina với công nghệ lò xo túi độc lập hiện đại, từng lò xo được bọc trong túi vải riêng biệt, giúp giảm thiểu tiếng ồn và chống rung lắc tối đa. Nhờ đó, khi người nằm trở mình, giấc ngủ của người bên cạnh vẫn được bảo đảm không bị gián đoạn. Độ dày 24cm tạo cảm giác chắc chắn, êm ái, nâng đỡ cơ thể tốt, giảm áp lực lên cột sống. Lớp đệm mút cao cấp phía trên thoáng khí, mềm mại, giúp bạn có giấc ngủ sâu và ngon. Sản phẩm thích hợp cho những ai mong muốn sự sang trọng và tiện nghi trong không gian ngủ. Với mức giảm 35%, Celina là sự lựa chọn hoàn hảo cho giấc ngủ trọn vẹn.",
+            img: "https://i.ibb.co/gZfzzK6f/a0ec5640-609d-436a-a21c-0b5cb53742b2.jpg",
+            oldPrices: { "1m0 x 2m x 24cm":6260000,"1m2 x 2m x 24cm":6520000,"1m4 x 2m x 24cm":6860000,"1m6 x 2m x 24cm":7210000,"1m8 x 2m x 24cm":7780000 },
+            discountPercent: 35, category: "lo-xo-tui", slug: "celina",
+            keywords: ["lò xo túi", "celina", "độc lập", "sang trọng", "giấc ngủ ngon"]
+        },
+        "lotus": {
+            name: "NỆM CSTH",
+            desc: "Nệm CSTH được sản xuất với công nghệ tiên tiến, kết hợp độ đàn hồi và khả năng nâng đỡ vượt trội. Sản phẩm thoáng khí, không bí nhiệt, phù hợp với mọi Khách Hàng.<br><br><strong>Cấu tạo 5 lớp</strong> (nằm được 2 mặt):<br><ul style=\"margin:8px 0 12px 20px;list-style:disc;\"><li><strong>Lớp 1:</strong> Vải thoáng khí – mềm mại, thấm hút tốt</li><li><strong>Lớp 2:</strong> Lớp foam – tạo độ êm ái</li><li><strong>Lớp 3:</strong> Lõi mút ép – chắc chắn, nâng đỡ cột sống</li><li><strong>Lớp 4:</strong> Lớp foam – tăng cường thoải mái</li><li><strong>Lớp 5:</strong> Vải thoáng khí – bề mặt êm, dễ chịu</li></ul><br>✅ <strong>Bảo hành 10 năm</strong><br>✅ <strong>Nằm thử 30 ngày</strong><br>✅ <strong>Đổi trả miễn phí</strong> nếu không hài lòng<br><br>Giá bán đã bao gồm phí giao hàng tận nơi tại nội thành Đà Nẵng. Với mức giảm sốc 35%, đây là cơ hội không thể bỏ qua.",
+            img: "https://i.ibb.co/21csQg0p/Chat-GPT-Image-22-18-25-17-thg-7-2026.png",
+            images: ["https://i.ibb.co/21csQg0p/Chat-GPT-Image-22-18-25-17-thg-7-2026.png","https://i.ibb.co/LXspK69t/b99a3798-7b51-494e-80f2-5a7cb0f5ceb6.png"],
+            oldPrices: {
+                "1m0 x 2m x 10cm": 2154000,"1m2 x 2m x 10cm": 2231000,"1m4 x 2m x 10cm": 2308000,"1m6 x 2m x 10cm": 2385000,"1m8 x 2m x 10cm": 2538000,"2m0 x 2m x 10cm": 2723000,"2m2 x 2m x 10cm": 2908000,
+                "1m0 x 2m x 15cm": 2492000,"1m2 x 2m x 15cm": 2600000,"1m4 x 2m x 15cm": 2708000,"1m6 x 2m x 15cm": 2815000,"1m8 x 2m x 15cm": 3031000,"2m0 x 2m x 15cm": 3292000,"2m2 x 2m x 15cm": 3554000,
+                "1m0 x 2m x 20cm": 2785000,"1m2 x 2m x 20cm": 2938000,"1m4 x 2m x 20cm": 3092000,"1m6 x 2m x 20cm": 3246000,"1m8 x 2m x 20cm": 3508000,"2m0 x 2m x 20cm": 3815000,"2m2 x 2m x 20cm": 4123000
+            },
+            discountPercent: 35, category: "khuyen-mai", slug: "lotus",
+            keywords: ["cao su tổng hợp", "csth", "bảo hành 10 năm", "30 ngày đổi trả", "giao tận nơi"]
+        },
+        "premium": {
+            name: "NỆM LÒ XO TÚI CAO CẤP",
+            desc: "Nệm lò xo túi cao cấp sử dụng công nghệ lò xo túi độc lập, từng lò xo được bọc túi vải riêng, giúp chống ồn và chống rung lắc tối đa. Nhờ đó, giấc ngủ của bạn và người thân không bị gián đoạn. Sản phẩm dày 24cm, nâng đỡ cột sống tối ưu, giảm áp lực lên các khớp xương.<br><br><strong>Cấu tạo 9 lớp</strong> (nằm được 2 mặt):<br><ul style=\"margin:8px 0 12px 20px;list-style:disc;\"><li><strong>Lớp 1:</strong> Vải gấm cao cấp – Mềm mại, sang trọng</li><li><strong>Lớp 2:</strong> Lớp foam – Êm ái, đàn hồi tốt</li><li><strong>Lớp 3:</strong> Lớp bông – Tạo cảm giác dễ chịu, thoáng khí</li><li><strong>Lớp 4:</strong> Vải không dệt – Cách ly, thoáng khí</li><li><strong>Lớp 5:</strong> Khung lò xo túi – Nâng đỡ độc lập, giảm rung lắc</li><li><strong>Lớp 6:</strong> Vải không dệt – Cách ly, bảo vệ lõi</li><li><strong>Lớp 7:</strong> Lớp bông – Gia tăng độ êm ái tối đa</li><li><strong>Lớp 8:</strong> Lớp foam – Đàn hồi, cân bằng cơ thể</li><li><strong>Lớp 9:</strong> Vải gấm cao cấp – Bền đẹp, an toàn cho da</li></ul><br>✅ <strong>Bảo hành 10 năm</strong> – cam kết chất lượng bền vững.<br>✅ <strong>Nằm thử 30 ngày</strong> – thoải mái trải nghiệm tại nhà.<br>✅ <strong>Đổi trả miễn phí</strong> nếu chưa ưng ý – hoàn toàn không lo lắng.<br><br>Giá bán đã bao gồm phí giao hàng tận nơi tại nội thành Đà Nẵng. Với mức giảm sốc 38%, đây là cơ hội tuyệt vời để sở hữu chiếc nệm lò xo túi cao cấp với giá cực kỳ ưu đãi.",
+            img: "https://i.ibb.co/Pzj7G7NL/4f7ef563ece16dbf34f0.jpg",
+            images: ["https://i.ibb.co/Pzj7G7NL/4f7ef563ece16dbf34f0.jpg","https://i.ibb.co/m5LJs5B9/7a2a4fc5-9eda-4f13-8a18-bad94a016a67.jpg"],
+            oldPrices: {
+                "1m0 x 2m x 24cm": 5806000,"1m2 x 2m x 24cm": 6048000,"1m4 x 2m x 24cm": 6290000,"1m6 x 2m x 24cm": 6532000,"1m8 x 2m x 24cm": 6935000,"2m0 x 2m x 24cm": 7339000
+            },
+            discountPercent: 38, category: "khuyen-mai", slug: "premium",
+            keywords: ["lò xo túi", "cao cấp", "bảo hành 10 năm", "30 ngày đổi trả", "giảm 38%"]
+        },
+        "du-an-nem": {
+            name: "NỆM DỰ ÁN – CHẤT LƯỢNG CHO MỌI CÔNG TRÌNH",
+            desc: `<div class="project-content"><div class="project-intro"><i class="fas fa-quote-left" style="color:#d63384; margin-right:8px;"></i> Hàng ngàn khách sạn, resort và căn hộ dịch vụ đã tin chọn Nệm Lê Gia làm đối tác nội thất.</div><div class="section-block"><h3><i class="fas fa-boxes"></i> SẢN PHẨM ĐA DẠNG</h3><ul><li><i class="fas fa-check-circle"></i> <strong>Nệm cao su thiên nhiên</strong> – êm ái, thoáng khí, an toàn cho sức khỏe</li><li><i class="fas fa-check-circle"></i> <strong>Nệm bông ép</strong> – độ cứng vừa phải, hỗ trợ cột sống tốt</li><li><i class="fas fa-check-circle"></i> <strong>Nệm lò xo túi</strong> – công nghệ độc lập, không ồn, không rung lắc</li><li><i class="fas fa-check-circle"></i> <strong>Nệm foam</strong> – nhẹ, gấp gọn, tiện lợi cho nhiều không gian</li></ul></div><div class="section-block"><h3><i class="fas fa-medal"></i> CAM KẾT CHẤT LƯỢNG</h3><ul><li><i class="fas fa-shield-alt"></i> Sản phẩm đạt chuẩn, kiểm định nghiêm ngặt</li><li><i class="fas fa-calendar-check"></i> Bảo hành chính hãng theo từng dòng sản phẩm</li></ul></div><div class="faq-block"><div class="faq-item"><div class="faq-q"><i class="fas fa-question-circle"></i> Tôi có thể đặt hàng số lượng ít để thử trước không?</div><div class="faq-a">Có, chúng tôi hỗ trợ đặt mẫu số lượng nhỏ để đánh giá chất lượng trước khi đặt hàng số lượng lớn.</div></div><div class="faq-item"><div class="faq-q"><i class="fas fa-question-circle"></i> Thời gian giao hàng cho dự án lớn là bao lâu?</div><div class="faq-a">Tùy thuộc số lượng và kích thước, thông thường từ 3-7 ngày làm việc. Chúng tôi cam kết giao hàng đúng tiến độ.</div></div></div><div class="cta-box"><p>🏆 HỢP TÁC NGAY HÔM NAY – Nhận báo giá tốt nhất và tư vấn thiết kế miễn phí!</p><button class="btn-hero" onclick="window.location.href='tel:0905513984'">📞 GỌI NGAY: 0905 513 984</button></div></div>`,
+            img: "https://i.ibb.co/fGGDhxYG/Chat-GPT-Image-Jul-29-2026-03-19-31-PM.png",
+            oldPrices: {}, discountPercent: 0, category: "du-an", slug: "du-an-nem",
+            keywords: ["dự án", "nệm dự án", "khách sạn", "căn hộ", "chung cư"]
+        },
+        "du-an-changagoi": {
+            name: "CHĂN GA GỐI DỰ ÁN – TINH TẾ CHO KHÔNG GIAN NGHỈ DƯỠNG",
+            desc: `<div class="project-content"><div class="project-intro"><i class="fas fa-quote-left" style="color:#d63384; margin-right:8px;"></i> Bộ sưu tập chăn ga gối cao cấp – nơi sự sang trọng gặp gỡ sự tiện nghi.</div><div class="section-block"><h3><i class="fas fa-thumbs-up"></i> CHẤT LƯỢNG VƯỢT TRỘI</h3><ul><li><i class="fas fa-tshirt"></i> Vải cotton, tencel, satin cao cấp – mềm mại, thấm hút tốt, không xù lông</li><li><i class="fas fa-palette"></i> Thiết kế tinh tế, màu sắc trang nhã, phù hợp mọi phong cách nội thất</li><li><i class="fas fa-ruler-combined"></i> Đặt may theo kích thước – phù hợp với mọi loại giường</li></ul></div><div class="section-block"><h3><i class="fas fa-hand-holding-usd"></i> CHÍNH SÁCH ƯU ĐÃI DÀNH CHO DỰ ÁN</h3><ul><li><i class="fas fa-percent"></i> Giá sỉ cạnh tranh, chiết khấu theo số lượng</li><li><i class="fas fa-gem"></i> Chính sách hợp tác dài hạn, ưu đãi cho các đối tác thường xuyên</li><li><i class="fas fa-award"></i> Cam kết giá tốt nhất trên thị trường cho dự án</li></ul></div><div class="faq-block"><div class="faq-item"><div class="faq-q"><i class="fas fa-question-circle"></i> Tôi có thể đặt hàng chăn ga gối theo mẫu riêng không?</div><div class="faq-a">Có, chúng tôi nhận sản xuất theo mẫu mã, chất vải và kích thước riêng cho các dự án.</div></div><div class="faq-item"><div class="faq-q"><i class="fas fa-question-circle"></i> Thời gian giao hàng cho dự án chăn ga gối là bao lâu?</div><div class="faq-a">Thông thường 5-10 ngày làm việc tùy theo số lượng và yêu cầu may đo.</div></div></div><div class="cta-box"><p>🏆 HỢP TÁC NGAY HÔM NAY – Nhận báo giá tốt nhất và tư vấn thiết kế miễn phí!</p><button class="btn-hero" onclick="window.location.href='tel:0905513984'">📞 GỌI NGAY: 0905 513 984</button></div></div>`,
+            img: "https://i.ibb.co/wZcWMfkr/Chat-GPT-Image-Jul-29-2026-03-20-34-PM.png",
+            oldPrices: {}, discountPercent: 0, category: "du-an", slug: "du-an-changagoi",
+            keywords: ["chăn ga gối", "dự án", "khách sạn", "bộ sưu tập"]
+        },
+        "bao-ve-nem": {
+            name: "BẢO VỆ NỆM",
+            desc: "Bảo vệ nệm là lớp phủ bảo vệ bề mặt nệm khỏi bụi bẩn, mồ hôi, vết bẩn. Sản phẩm mềm mại, thoáng khí, thấm hút tốt, dễ dàng tháo giặt và vệ sinh. Giúp kéo dài tuổi thọ nệm, giữ cho nệm luôn sạch sẽ và bền đẹp như mới. Phù hợp với mọi loại nệm, thiết kế ôm sát 4 góc, không bị xô lệch. Các sản phẩm đều đạt tiêu chuẩn khách sạn.",
+            img: "https://i.ibb.co/QvRr3RVS/5-3.jpg",
+            oldPrices: { "1m0 x 2m": 296000,"1m2 x 2m": 312000,"1m4 x 2m": 327000,"1m6 x 2m": 341000,"1m8 x 2m": 356000,"2m0 x 2m": 385000,"2m2 x 2m": 400000 },
+            discountPercent: 25, category: "phu-kien", slug: "bao-ve-nem",
+            keywords: ["bảo vệ nệm", "phụ kiện", "bảo vệ nệm", "chống bẩn", "thoáng khí"]
+        },
+        "bao-ve-nem-chong-tham": {
+            name: "BẢO VỆ NỆM CHỐNG THẤM",
+            desc: "Bảo vệ nệm chống thấm cấu tạo 3 lớp cao cấp với lớp màng chống thấm tiên tiến, bảo vệ nệm khỏi nước, chất lỏng và vết bẩn cứng đầu. Bề mặt vải cotton mềm mại, thoáng khí, không gây bí nhiệt. Lớp chống thấm giúp ngăn ngừa ẩm mốc và vi khuẩn phát triển, bảo vệ sức khỏe gia đình bạn. Dễ dàng tháo giặt và tái sử dụng nhiều lần. Các sản phẩm đều đạt tiêu chuẩn khách sạn.",
+            img: "https://i.ibb.co/sp3gDy4v/62-bao-ve-nem-chong-tham-da-nang.jpg",
+            oldPrices: { "1m0 x 2m": 443000,"1m2 x 2m": 457000,"1m4 x 2m": 472000,"1m6 x 2m": 487000,"1m8 x 2m": 501000,"2m0 x 2m": 531000 },
+            discountPercent: 25, category: "phu-kien", slug: "bao-ve-nem-chong-tham",
+            keywords: ["bảo vệ nệm chống thấm", "chống thấm", "phụ kiện", "chống nước", "chống ẩm mốc"]
+        },
+        "topper": {
+            name: "TOPPER NỆM CAO CẤP",
+            desc: "Topper nệm cao cấp là lớp đệm bổ sung êm ái, nâng cao trải nghiệm giấc ngủ của bạn. Bên trong là gòn microfiber, mang lại cảm giác êm mềm, hỗ trợ giảm đau lưng và cải thiện tư thế ngủ. Độ dày tiêu chuẩn giúp cải thiện độ êm cho nệm cũ hoặc nệm quá cứng. Dễ dàng lắp đặt và vệ sinh, lý tưởng cho phòng ngủ khách sạn, căn hộ và gia đình. Các sản phẩm đều đạt tiêu chuẩn khách sạn.",
+            img: "https://i.ibb.co/NgNB0tnR/1126-topper-nem-da-nang.jpg",
+            oldPrices: { "1m0 x 2m": 756000,"1m2 x 2m": 771000,"1m4 x 2m": 801000,"1m6 x 2m": 853000,"1m8 x 2m": 935000,"2m0 x 2m": 987000,"2m2 x 2m": 1016000 },
+            discountPercent: 25, category: "phu-kien", slug: "topper",
+            keywords: ["topper nệm", "đệm bổ sung", "êm ái", "phụ kiện", "nệm cao cấp"]
+        }
+    };
+
+    const blogDB = [
+        {
+            id: 1,
+            slug: "nam-nem-cung-hay-mem-tot-cho-cot-song",
+            title: "Nằm nệm cứng hay mềm tốt cho cột sống?",
+            img: "https://i.ibb.co/BH36N924/50c53038-1c73-46fb-89b8-4a6348563986.jpg",
+            desc: "Nhiều người băn khoăn không biết nên chọn nệm cứng hay mềm để bảo vệ cột sống tốt nhất. Bài viết này sẽ giải đáp chi tiết...",
+            content: `
+                <p>Giấc ngủ đóng vai trò vô cùng quan trọng đối với sức khỏe, và một chiếc nệm phù hợp là yếu tố then chốt để có giấc ngủ ngon. Tuy nhiên, việc lựa chọn giữa nệm cứng và nệm mềm luôn là bài toán khó với nhiều người.</p>
+                <h3>1. Nệm quá cứng có tốt không?</h3>
+                <p>Nệm quá cứng sẽ không thể nâng đỡ các đường cong tự nhiên của cột sống. Khi nằm, phần vai và hông của bạn sẽ bị áp lực lớn, gây ra tình trạng đau nhức, tê mỏi vào buổi sáng. Đặc biệt với người gầy, nằm nệm quá cứng sẽ cảm thấy như nằm trên ván gỗ.</p>
+                <h3>2. Nệm quá mềm có tốt không?</h3>
+                <p>Ngược lại, nệm quá mềm khiến cơ thể bạn bị lún sâu, cột sống bị cong vẹo và không có điểm tựa. Điều này dễ dẫn đến các bệnh về lưng như thoát vị đĩa đệm, đau mỏi vai gáy.</p>
+                <h3>3. Lời khuyên từ chuyên gia</h3>
+                <p>Một chiếc nệm tốt là chiếc nệm có độ cứng vừa phải, đủ để nâng đỡ cột sống ở tư thế thẳng tự nhiên nhất nhưng vẫn tạo cảm giác êm ái cho cơ thể.</p>
+                <p>Nếu bạn đang tìm kiếm một chiếc nệm như vậy, các dòng nệm lò xo túi như Platinum hay Karina của Nệm Lê Gia là sự lựa chọn hoàn hảo. Hệ thống lò xo túi độc lập sẽ nâng đỡ từng vùng cơ thể, mang lại cảm giác êm ái mà vẫn vững chắc.</p>
+                <p>Hãy ghé thăm showroom Nệm Lê Gia tại 123 Bùi Trang Chước, Đà Nẵng để trực tiếp nằm thử và cảm nhận nhé!</p>
+            `
+        },
+        {
+            id: 2,
+            slug: "bi-quyet-ve-sinh-nem-cao-su-luon-nhu-moi",
+            title: "Bí quyết vệ sinh nệm cao su luôn như mới",
+            img: "https://i.ibb.co/zTvPP7JC/da5ce066-b480-4e73-aa65-dd5c0c978915.jpg",
+            desc: "Nệm cao su thiên nhiên rất bền bỉ nhưng nếu không biết cách vệ sinh sẽ dễ bị ố vàng, mất thẩm mỹ. Tham khảo ngay các mẹo sau...",
+            content: `
+                <p>Nệm cao su thiên nhiên được nhiều gia đình ưa chuộng nhờ độ đàn hồi tốt và tính kháng khuẩn tự nhiên. Tuy nhiên, làm thế nào để giữ nệm luôn sạch sẽ và bền đẹp theo thời gian?</p>
+                <h3>1. Vệ sinh hàng tuần</h3>
+                <p>Bạn nên hút bụi hoặc dùng chổi mềm quét qua bề mặt nệm 1-2 lần/tuần. Điều này giúp loại bỏ bụi bẩn và các tế bào da chết. Đừng quên lật nệm định kỳ 2-3 tháng/lần để nệm được thông thoáng và không bị lún một bên.</p>
+                <h3>2. Xử lý vết bẩn cứng đầu</h3>
+                <p>Khi có vết dơ (nước ngọt, cà phê...), hãy dùng khăn ẩm thấm một chút nước rửa chén pha loãng lau nhẹ. Tuyệt đối không dùng hóa chất tẩy mạnh hay cồn vì sẽ làm hỏng bề mặt cao su.</p>
+                <h3>3. Sử dụng bảo vệ nệm</h3>
+                <p>Đây là cách đơn giản và hiệu quả nhất! Một chiếc áo bảo vệ nệm vừa khít sẽ ngăn chặn mồ hôi, bụi bẩn thấm trực tiếp vào nệm. Bạn có thể dễ dàng tháo ra giặt máy hàng tuần.</p>
+                <p>Nệm Lê Gia cung cấp các loại bảo vệ nệm chống thấm chất lượng cao, giúp bảo vệ nệm tối ưu. Liên hệ ngay 0905 513 984 để được tư vấn!</p>
+            `
+        }
+    ];
+
+    const faqDB = [
+        { q: "Thời gian giao hàng mất bao lâu?", a: "Tại Đà Nẵng, chúng tôi giao hàng từ 1-2 ngày làm việc. Các tỉnh lân cận từ 2-4 ngày và các tỉnh xa từ 4-7 ngày làm việc." },
+        { q: "Tôi có được kiểm tra hàng trước khi thanh toán không?", a: "Có. Với hình thức thanh toán COD (nhận hàng trả tiền), quý khách hoàn toàn được quyền kiểm tra sản phẩm trước khi thanh toán cho nhân viên giao hàng." },
+        { q: "Nệm được bảo hành như thế nào?", a: "Nệm lò xo túi được bảo hành 10-12 năm, nệm cao su thiên nhiên bảo hành 2-15 năm tùy hãng. Nệm bông ép bảo hành 2-10 năm. Mọi sản phẩm đều có tem bảo hành chính hãng." },
+        { q: "Có được nằm thử nệm không?", a: "Có. Đối với các dòng nệm của Nệm Lê Gia, quý khách được nằm thử 30 ngày. Nếu không hài lòng, chúng tôi hỗ trợ đổi trả miễn phí." },
+        { q: "Có những phương thức thanh toán nào?", a: "Chúng tôi hỗ trợ thanh toán khi nhận hàng (COD) và Chuyển khoản ngân hàng." },
+        { q: "Nệm Lê Gia có nhận làm dự án không?", a: "Có. Chúng tôi chuyên cung cấp nệm và chăn ga gối cho các dự án khách sạn, resort, căn hộ dịch vụ với giá sỉ cạnh tranh. Vui lòng gọi hotline để được báo giá." }
+    ];
+
+    for (let key in productsDB) {
+        const prod = productsDB[key];
+        if (prod.oldPrices && prod.discountPercent !== undefined && !prod.prices) {
+            prod.prices = {};
+            for (let sz in prod.oldPrices) {
+                prod.prices[sz] = discountedPrice(prod.oldPrices[sz], prod.discountPercent);
+            }
+        }
+    }
+
+    const slugToId = Object.create(null);
+    for (let id in productsDB) { slugToId[productsDB[id].slug] = id; }
+
+    const basePath = '';
+
+    const SEO_BASE = 'https://legia.pro.vn';
+    function seoImage(url){
+      // Only local deployed asset paths become absolute URLs; the preview never exposes data URIs in metadata.
+      const mapped=V4_IMAGES[url];
+      return LIVE&&typeof mapped==='string'&&mapped.startsWith('/assets/')?SEO_BASE+mapped:url;
+    }
+    const ROUTE_META = {
+        '/': { title: 'Nệm Lê Gia Đà Nẵng | Nệm chính hãng', desc: 'Nệm Lê Gia chuyên cung cấp nệm cao su thiên nhiên, nệm lò xo túi, nệm bông ép chính hãng, giảm giá đến 55%, giao hàng miễn phí tại Đà Nẵng.' },
+        '/gioi-thieu': { title: 'Giới thiệu - Nệm Lê Gia', desc: 'Câu chuyện và cam kết chất lượng của Nệm Lê Gia - đơn vị phân phối nệm chính hãng tại Đà Nẵng, giao hàng miễn phí nội thành.' },
+        '/tin-tuc': { title: 'Tin tức & Kiến thức - Nệm Lê Gia', desc: 'Bí quyết chọn nệm, chăm sóc sức khỏe giấc ngủ và tin tức mới nhất từ Nệm Lê Gia.' },
+        '/hoi-dap': { title: 'Hỏi đáp - Nệm Lê Gia', desc: 'Giải đáp mọi thắc mắc của khách hàng về nệm, giao hàng, bảo hành và thanh toán tại Nệm Lê Gia.' },
+        '/gio-hang': { title: 'Giỏ hàng - Nệm Lê Gia', desc: 'Xem giỏ hàng và tiến hành đặt hàng nệm chính hãng tại Nệm Lê Gia.' }
+    };
+    function updateMeta(title, description, path) {
+        document.title = title;
+        const descEl = document.getElementById('metaDescription');
+        if (descEl && description) descEl.setAttribute('content', description);
+        const ogT = document.querySelector('meta[property="og:title"]');
+        if (ogT) ogT.setAttribute('content', title);
+        const ogD = document.querySelector('meta[property="og:description"]');
+        if (ogD && description) ogD.setAttribute('content', description);
+        const ogU = document.querySelector('meta[property="og:url"]');
+        if (ogU) ogU.setAttribute('content', SEO_BASE + canonicalPath(path));
+        let canonical = document.querySelector('link[rel="canonical"]');
+        if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical);}
+        canonical.setAttribute('href', SEO_BASE + canonicalPath(path));
+    }
+
+    function canonicalPath(path){const clean=(path||'/').split('?')[0].replace(/\/+$/,'');return clean?clean+'/':'/';}
+    function siteHref(path) { const parts=path.split('?');return !LIVE?'#'+path:canonicalPath(parts[0])+(parts[1]?'?'+parts[1]:''); }
+    function routeSize() {
+        return new URLSearchParams(LIVE ? location.search : (location.hash.split('?')[1]||'')).get('size');
+    }
+    function productPath(id,size) {
+        const p=productsDB[id];
+        return '/'+p.category+'/'+p.slug+(size && Object.hasOwn(p.prices||{},size)?'?size='+encodeURIComponent(size):'');
+    }
+    function resetPageSchema() {
+        ['dynamic-product-schema','article-schema','breadcrumb-schema','collection-schema'].forEach(id=>document.getElementById(id)?.remove());
+        document.querySelector('meta[property="og:image"]').content=seoImage('https://i.ibb.co/pjgp9Wbt/Untitled.png'); document.querySelector('meta[property="og:type"]').content='website';
+    }
+    function putSchema(id,value){document.getElementById(id)?.remove();const tag=document.createElement('script');tag.id=id;tag.type='application/ld+json';tag.textContent=JSON.stringify(value);document.head.appendChild(tag);}
+    function setBreadcrumb(entries){putSchema('breadcrumb-schema',{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:entries.map((e,i)=>({'@type':'ListItem',position:i+1,name:e[0],item:SEO_BASE+canonicalPath(e[1])}))});}
+    function pageTracking() {
+        if(!LIVE) return;
+        gtag('set',{page_location:SEO_BASE+canonicalPath(getCleanPath()),page_title:document.title});
+        gtag('event','page_view',{page_title:document.title,page_location:SEO_BASE+canonicalPath(getCleanPath())});
+        if(marketingAllowed&&typeof fbq!=='undefined') fbq('track','PageView');
+    }
+    function getCleanPath() {
+        if(!LIVE) return (location.hash?location.hash.slice(1).split('?')[0]:document.querySelector('meta[name="legia-route"]')?.content||'/').replace(/\/$/,'')||'/';
+        let fullPath = window.location.pathname;
+        if (basePath && fullPath.startsWith(basePath)) { fullPath = fullPath.substring(basePath.length); }
+        if (fullPath === '' || fullPath === '/') return '/';
+        return fullPath.replace(/\/index\.html$/, '').replace(/\/$/, '') || '/';
+    }
+
+    let currentProductId = "platinum";
+    let currentSize = "1m6 x 2m x 22cm";
+    let currentQuantity = 1;
+    let currentImageIndex = 0;
+
+    function ecommerceItem(id,size,price,quantity=1){const p=productsDB[id];return {item_id:id,item_name:p?.name||id,item_category:p?.category||'',item_variant:size||'',price,quantity};}
+    function trackViewContent(productId) {
+        const p=productsDB[productId];if(!p||!currentSize||!Object.hasOwn(p.prices||{},currentSize))return;
+        const price=p.prices[currentSize];
+        gtag('event','view_item',{currency:'VND',value:price,items:[ecommerceItem(productId,currentSize,price)]});
+        if(marketingAllowed&&typeof fbq!=='undefined')fbq('track','ViewContent',{content_name:p.name,content_category:p.category,content_ids:[productId],content_type:'product',value:price,currency:'VND'});
+    }
+    function trackAddToCart(productId,size,quantity,price){
+        gtag('event','add_to_cart',{currency:'VND',value:price*quantity,items:[ecommerceItem(productId,size,price,quantity)]});
+        const p=productsDB[productId];if(marketingAllowed&&typeof fbq!=='undefined')fbq('track','AddToCart',{content_name:p.name,content_category:p.category,content_ids:[productId],content_type:'product',value:price*quantity,currency:'VND'});
+    }
+    function trackInitiateCheckout(cartItems,total){
+        gtag('event','begin_checkout',{currency:'VND',value:total,items:cartItems.map(i=>ecommerceItem(i.id,i.size,i.price,i.quantity))});
+        if(marketingAllowed&&typeof fbq!=='undefined')fbq('track','InitiateCheckout',{value:total,currency:'VND',num_items:cartItems.reduce((n,i)=>n+i.quantity,0),content_ids:cartItems.map(i=>i.id)});
+    }
+    function trackPurchase(orderId,total,cartItems){
+        if(!LIVE)return;
+        gtag('event','generate_lead',{currency:'VND',value:total});
+        if(marketingAllowed&&typeof fbq!=='undefined')fbq('track','Lead',{value:total,currency:'VND'});
+    }
+
+    let slideInterval = null;
+    function startSlide() { stopSlide(); /* V2: khách chủ động chọn ảnh, tránh chuyển động liên tục */ }
+    function stopSlide() { if (slideInterval) { clearInterval(slideInterval); slideInterval = null; } }
+
+    const RECENT_KEY=LIVE?'legia-recent-v1':'legia-preview-recent-v1';
+    let recentViews=[];
+    try{const saved=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]');if(Array.isArray(saved))recentViews=saved.filter(x=>x&&typeof x.id==='string'&&Object.hasOwn(productsDB,x.id)&&Object.hasOwn(productsDB[x.id].prices||{},x.size)).slice(0,4);}catch(e){}
+    function rememberRecent(id,size){
+      if(!Object.hasOwn(productsDB[id]?.prices||{},size))return;
+      recentViews=[{id,size},...recentViews.filter(x=>x.id!==id)].slice(0,4);
+      try{localStorage.setItem(RECENT_KEY,JSON.stringify(recentViews));}catch(e){}
+    }
+    function renderRecent(){
+      const section=document.getElementById('recentSection');section.hidden=!recentViews.length;
+      document.getElementById('recentGrid').innerHTML=recentViews.map(({id,size})=>{const p=productsDB[id];return `<a class="v41-recent-card" href="${siteHref(productPath(id,size))}" data-v21-open="${id}" data-variant="${size}"><img src="${displayThumb(p.img)}" width="200" height="150" alt="" loading="lazy" decoding="async"><strong>${p.name}</strong><small>${size}</small><strong>${formatPrice(p.prices[size])}</strong></a>`;}).join('');
+    }
+    document.getElementById('clearRecent').addEventListener('click',()=>{recentViews=[];try{localStorage.removeItem(RECENT_KEY);}catch(e){}renderRecent();});
+    function renderHomeView(skipHero=false) {
+        renderRecent();
+        document.body.classList.remove('v22-category-view');
+        document.getElementById('categoryIntro').hidden=true;
+        if(!skipHero)showSlide(slideIndex);
+        document.getElementById("notFoundView").style.display = "none";
+        document.getElementById("homeView").style.display = "block";
+        document.getElementById("detailView").style.display = "none";
+        document.getElementById("cartView").style.display = "none";
+        document.getElementById("aboutView").style.display = "none";
+        document.getElementById("blogView").style.display = "none";
+        document.getElementById("blogDetailView").style.display = "none";
+        document.getElementById("faqView").style.display = "none";
+        startSlide();
+    }
+    function renderCategoryView(cat){
+        if(!Object.hasOwn(categoryLabels,cat)){renderNotFoundView();return;}
+        renderHomeView(true);document.body.classList.add('v22-category-view');
+        currentFilter=cat;currentSearch=null;resetAdvanced();
+        document.querySelectorAll('.filter-btn').forEach(b=>{const selected=b.dataset.filter===cat;b.classList.toggle('active',selected);b.setAttribute('aria-selected',selected);});
+        const name=categoryLabel(cat);document.getElementById('categoryIntro').hidden=false;
+        document.getElementById('categoryTitle').textContent=name+' tại Nệm Lê Gia';
+        const desc='Khám phá '+name.toLowerCase()+' tại Nệm Lê Gia, Đà Nẵng. Xem sản phẩm, kích thước, giá và ưu đãi theo bảng giá hiện hành.';
+        document.getElementById('categoryDesc').textContent=desc;
+        updateMeta(name+' Đà Nẵng - Nệm Lê Gia',desc,'/danh-muc/'+cat);renderFilteredProducts();
+        setBreadcrumb([['Trang chủ','/'],[name,'/danh-muc/'+cat]]);
+        putSchema('collection-schema',{'@context':'https://schema.org','@type':'ItemList',itemListElement:Object.entries(productsDB).filter(([id,p])=>p.category===cat).map(([id,p],i)=>({'@type':'ListItem',position:i+1,name:p.name,url:SEO_BASE+canonicalPath(productPath(id))}))});
+        window.scrollTo({top:0,behavior:'auto'});
+    }
+    function renderAboutView() {
+        const frame=document.querySelector('.about-map iframe');if(frame?.dataset.src&&!frame.getAttribute('src'))frame.src=frame.dataset.src;
+        stopSlide();
+        document.getElementById("notFoundView").style.display = "none";
+        document.getElementById("homeView").style.display = "none";
+        document.getElementById("detailView").style.display = "none";
+        document.getElementById("cartView").style.display = "none";
+        document.getElementById("aboutView").style.display = "block";
+        document.getElementById("blogView").style.display = "none";
+        document.getElementById("blogDetailView").style.display = "none";
+        document.getElementById("faqView").style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function renderBlogView() {
+        stopSlide();
+        document.getElementById("notFoundView").style.display = "none";
+        document.getElementById("homeView").style.display = "none";
+        document.getElementById("detailView").style.display = "none";
+        document.getElementById("cartView").style.display = "none";
+        document.getElementById("aboutView").style.display = "none";
+        document.getElementById("blogView").style.display = "block";
+        document.getElementById("blogDetailView").style.display = "none";
+        document.getElementById("faqView").style.display = "none";
+        
+        const container = document.getElementById('blogListContainer');
+        container.innerHTML = blogDB.map(post => `
+            <a href="${siteHref('/tin-tuc/'+post.slug)}" class="blog-card" style="text-decoration:none; color:inherit;" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault(); navigateTo('/tin-tuc/${post.slug}', '${post.title.replace(/'/g, "\\'")}', { type: 'blog-detail', blogId: ${post.id} });">
+                <img src="${displayImage(post.img)}" alt="${post.title}" loading="lazy" decoding="async" width="600" height="450">
+                <div class="blog-card-content">
+                    <div class="blog-card-title">${post.title}</div>
+                    <div class="blog-card-desc">${post.desc}</div>
+                </div>
+            </a>
+        `).join('');
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function renderBlogDetailView(blogId) {
+        stopSlide();
+        document.getElementById("notFoundView").style.display = "none";
+        document.getElementById("homeView").style.display = "none";
+        document.getElementById("detailView").style.display = "none";
+        document.getElementById("cartView").style.display = "none";
+        document.getElementById("aboutView").style.display = "none";
+        document.getElementById("blogView").style.display = "none";
+        document.getElementById("blogDetailView").style.display = "block";
+        document.getElementById("faqView").style.display = "none";
+        
+        const post = blogDB.find(p => p.id === blogId);
+        if (post) {
+            document.getElementById('blogDetailContent').innerHTML = `
+                <h1 class="blog-detail-title">${post.title}</h1>
+                <div class="blog-detail-meta"><i class="far fa-calendar-alt"></i> Đăng ngày: 10/10/2026 | <i class="far fa-user"></i> Bởi: Nệm Lê Gia</div>
+                <div class="blog-detail-content">
+                    <img src="${displayImage(post.img)}" alt="${post.title}">
+                    ${post.content}
+                </div>
+            `;
+            const oldArticle = document.getElementById('article-schema');
+            if (oldArticle) oldArticle.remove();
+            const articleSchema = {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": post.title,
+                "image": [seoImage(post.img)],
+                "datePublished": "2026-10-10T00:00:00+07:00",
+                "dateModified": "2026-10-10T00:00:00+07:00",
+                "author": { "@type": "Organization", "name": "Nệm Lê Gia", "url": "https://legia.pro.vn/" },
+                "publisher": { "@type": "Organization", "name": "Nệm Lê Gia", "logo": { "@type": "ImageObject", "url": seoImage("https://i.ibb.co/pjgp9Wbt/Untitled.png") } },
+                "description": post.desc
+            };
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.id = 'article-schema';
+            script.textContent = JSON.stringify(articleSchema);
+            document.head.appendChild(script);
+            updateMeta(`${post.title} - Nệm Lê Gia`, post.desc, `/tin-tuc/${post.slug}`);
+            document.querySelector('meta[property="og:image"]').content=seoImage(post.img);document.querySelector('meta[property="og:type"]').content="article";
+            setBreadcrumb([['Trang chủ','/'],['Tin tức','/tin-tuc'],[post.title,'/tin-tuc/'+post.slug]]);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function renderFaqView() {
+        stopSlide();
+        document.getElementById("notFoundView").style.display = "none";
+        document.getElementById("homeView").style.display = "none";
+        document.getElementById("detailView").style.display = "none";
+        document.getElementById("cartView").style.display = "none";
+        document.getElementById("aboutView").style.display = "none";
+        document.getElementById("blogView").style.display = "none";
+        document.getElementById("blogDetailView").style.display = "none";
+        document.getElementById("faqView").style.display = "block";
+        
+        const container = document.getElementById('faqListContainer');
+        container.innerHTML = faqDB.map((faq, index) => `
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>${faq.q}</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">${faq.a}</div>
+            </div>
+        `).join('');
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.toggleFaq = function(element) {
+        const item = element.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+        if (!isActive) { item.classList.add('active'); }
+    };
+
+    // Xử lý view 404 & SEO cho Github Pages
+    function renderNotFoundView() {
+        stopSlide();
+        document.getElementById("homeView").style.display = "none";
+        document.getElementById("detailView").style.display = "none";
+        document.getElementById("cartView").style.display = "none";
+        document.getElementById("aboutView").style.display = "none";
+        document.getElementById("blogView").style.display = "none";
+        document.getElementById("blogDetailView").style.display = "none";
+        document.getElementById("faqView").style.display = "none";
+        document.getElementById("notFoundView").style.display = "flex";
+        
+        let robotsMeta = document.querySelector('meta[name="robots"]');
+        if (!robotsMeta) {
+            robotsMeta = document.createElement('meta');
+            robotsMeta.name = 'robots';
+            document.head.appendChild(robotsMeta);
+        }
+        robotsMeta.content = 'noindex, follow';
+        document.querySelector('link[rel="canonical"]')?.remove();
+        document.title = 'Không tìm thấy trang - Nệm Lê Gia';
+        document.querySelector('meta[property="og:title"]').content=document.title;
+        const desc='Trang bạn tìm không tồn tại. Hãy quay lại trang chủ hoặc tìm sản phẩm.';
+        document.getElementById('metaDescription').content=desc;
+        document.querySelector('meta[property="og:description"]').content=desc;
+        document.querySelector('meta[property="og:url"]').content=SEO_BASE+canonicalPath(getCleanPath());
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function clearNoindex() {
+        const robotsMeta = document.querySelector('meta[name="robots"]');
+        if (LIVE && robotsMeta && robotsMeta.content.includes('noindex')) robotsMeta.remove();
+    }
+
+    function renderProductDetailView(productId, size = null) {
+        stopSlide();
+        clearNoindex();
+        document.getElementById("notFoundView").style.display = "none";
+        currentProductId = productId;
+        const prod = productsDB[productId];
+        if (prod.category === 'du-an') { currentSize = null; }
+        else { if (size && Object.hasOwn(prod.prices||{},size)) currentSize = size; else currentSize = Object.keys(prod.prices)[0]; }
+        currentQuantity = 1;
+        currentImageIndex = 0;
+        renderProductDetail();
+        document.getElementById("homeView").style.display = "none";
+        document.getElementById("detailView").style.display = "block";
+        document.getElementById("cartView").style.display = "none";
+        document.getElementById("aboutView").style.display = "none";
+        document.getElementById("blogView").style.display = "none";
+        document.getElementById("blogDetailView").style.display = "none";
+        document.getElementById("faqView").style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        trackViewContent(productId);
+        const prodMeta = productsDB[productId];
+        const plainDesc = (prodMeta.desc || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+        updateMeta(`${prodMeta.name} - Nệm Lê Gia`, plainDesc, `/${prodMeta.category}/${prodMeta.slug}`);
+        document.querySelector('meta[property="og:image"]').content=seoImage(prodMeta.img);
+        document.querySelector('meta[property="og:type"]').content="product";
+        setBreadcrumb([['Trang chủ','/'],[categoryLabel(prodMeta.category),'/danh-muc/'+prodMeta.category],[prodMeta.name,'/'+prodMeta.category+'/'+prodMeta.slug]]);
+    }
+    function renderCartView(openCheckout = false) {
+        let robots=document.querySelector('meta[name="robots"]');
+        if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots);}
+        robots.content='noindex, nofollow';
+        stopSlide();
+        document.getElementById("notFoundView").style.display = "none";
+        renderCartViewFunc();
+        document.getElementById("homeView").style.display = "none";
+        document.getElementById("detailView").style.display = "none";
+        document.getElementById("cartView").style.display = "block";
+        document.getElementById("aboutView").style.display = "none";
+        document.getElementById("blogView").style.display = "none";
+        document.getElementById("blogDetailView").style.display = "none";
+        document.getElementById("faqView").style.display = "none";
+        document.getElementById("checkoutFormContainer").style.display = (openCheckout && cart.length) ? 'block' : 'none';
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (openCheckout && cart.length > 0) { const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0); trackInitiateCheckout(cart, total); }
+    }
+    function navigateTo(url, title, state) {
+        const fullUrl = basePath + url;
+        history.pushState(state, title, siteHref(fullUrl));
+        resetPageSchema();
+        clearNoindex();
+        
+        const meta = ROUTE_META[fullUrl];
+        updateMeta(meta ? meta.title : title, meta ? meta.desc : '', fullUrl);
+        
+        const mNav = document.getElementById('mobileNav');
+        if (mNav) mNav.classList.remove('open');
+
+        if (state.type === 'home') {renderHomeView(); if(currentSearch===null){currentFilter='all';resetAdvanced();renderFilteredProducts();}}
+        else if (state.type === 'product') renderProductDetailView(state.productId, state.size);
+        else if (state.type === 'cart') renderCartView(state.openCheckout || false);
+        else if (state.type === 'about') renderAboutView();
+        else if (state.type === 'blog') renderBlogView();
+        else if (state.type === 'blog-detail') renderBlogDetailView(state.blogId);
+        else if (state.type === 'faq') renderFaqView();
+        else if (state.type === 'category') renderCategoryView(state.category);
+        pageTracking();
+    }
+    
+    function loadRouteFromPath() {
+        const path = getCleanPath();
+        resetPageSchema();
+        
+        if (path === '/' || path === '') {
+            clearNoindex();
+            updateMeta(ROUTE_META['/'].title, ROUTE_META['/'].desc, '/');
+            renderHomeView(); currentSearch=null;currentFilter='all';resetAdvanced();renderFilteredProducts();
+        }
+        else if (path === '/gio-hang') {
+            clearNoindex();
+            updateMeta(ROUTE_META['/gio-hang'].title, ROUTE_META['/gio-hang'].desc, path);
+            renderCartView();
+        }
+        else if (path === '/gioi-thieu') {
+            clearNoindex();
+            updateMeta(ROUTE_META['/gioi-thieu'].title, ROUTE_META['/gioi-thieu'].desc, path);
+            renderAboutView();
+        }
+        else if (path === '/tin-tuc') {
+            clearNoindex();
+            updateMeta(ROUTE_META['/tin-tuc'].title, ROUTE_META['/tin-tuc'].desc, path);
+            renderBlogView();
+        }
+        else if (path === '/hoi-dap') {
+            clearNoindex();
+            updateMeta(ROUTE_META['/hoi-dap'].title, ROUTE_META['/hoi-dap'].desc, path);
+            renderFaqView();
+        }
+        else if(path.startsWith('/danh-muc/')){clearNoindex();renderCategoryView(path.slice('/danh-muc/'.length));}
+        else if (path.startsWith('/tin-tuc/')) {
+            const slug = path.replace('/tin-tuc/', '');
+            const post = blogDB.find(p => p.slug === slug);
+            if (post) { clearNoindex(); renderBlogDetailView(post.id); }
+            else { renderNotFoundView(); }
+        }
+        else {
+            const parts = path.split('/').filter(p => p);
+            if (parts.length === 2) {
+                const category = parts[0];
+                const slug = parts[1];
+                const productId = slugToId[slug];
+                if (productId && Object.hasOwn(productsDB,productId) && productsDB[productId].category === category) {
+                    clearNoindex();
+                    renderProductDetailView(productId,routeSize());
+                } else {
+                    renderNotFoundView();
+                }
+            } else {
+                renderNotFoundView();
+            }
+        }
+    }
+    window.addEventListener('popstate', () => { loadRouteFromPath(); pageTracking(); });
+
+    let toastTimer = null;
+    function showToast(msg, isErr = false) {
+        let t = document.getElementById('toast');
+        t.textContent = msg;
+        t.style.backgroundColor = isErr ? '#d9534f' : '#28a745';
+        t.style.opacity = '1';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 4500);
+    }
+
+    const CART_KEY=LIVE?'cart':'legia-v4-preview-cart';
+    const MAX_QTY=99;
+    let cart=[], cartUpdated=false, orderInFlight=false, miniCartReturnFocus=null, quickReturnFocus=null;
+    function hasCartMutationLock(){if(!orderInFlight)return false;showToast('Đang gửi yêu cầu, vui lòng chờ kết quả.',true);return true;}
+    function readSavedCart(){try{const raw=localStorage.getItem(CART_KEY);return raw===null?[]:hydrateCart(JSON.parse(raw));}catch(e){return null;}}
+    function syncCartFromStorage(){
+      if(orderInFlight)return;
+      const saved=readSavedCart();if(saved===null)return;
+      const before=JSON.stringify(cart);cart=saved;
+      if(before!==JSON.stringify(cart)){updateCartCount();if(document.getElementById('miniCartDrawer').classList.contains('open'))renderMiniCart();if(document.getElementById('cartView').style.display==='block')renderCartViewFunc();}
+    }
+    window.addEventListener('storage',e=>{if(e.key===CART_KEY||e.key===null)syncCartFromStorage();});
+
+    function hydrateCart(raw) {
+      const result=[];
+      if(!Array.isArray(raw)) return result;
+      for(const item of raw.slice(0,1000)) {
+        if(!item || typeof item.id!=='string'||!Object.hasOwn(productsDB,item.id)) continue;
+        const p=productsDB[item.id];
+        if(typeof item.size!=='string'||!p.prices||!Object.hasOwn(p.prices,item.size)) continue;
+        if(!Number.isInteger(item.quantity)||item.quantity<1) continue;
+        const price=p.prices[item.size];
+        if(!Number.isFinite(price)||price<=0) continue;
+        if((item.price!=null && item.price!==price)||(item.lastPrice!=null && item.lastPrice!==price)) cartUpdated=true;
+        const old=result.find(x=>x.id===item.id&&x.size===item.size);
+        if(old) old.quantity=Math.min(MAX_QTY,old.quantity+item.quantity);
+        else result.push({id:item.id,size:item.size,quantity:Math.min(MAX_QTY,item.quantity),price,name:p.name,img:p.img});
+      }
+      return result;
+    }
+    try { cart=hydrateCart(JSON.parse(localStorage.getItem(CART_KEY))); } catch(e) {}
+    function saveCart() {
+      try {localStorage.setItem(CART_KEY,JSON.stringify(cart.map(({id,size,quantity,price})=>({id,size,quantity,lastPrice:price}))));}catch(e){}
+      updateCartCount();
+    }
+    function updateCartCount() {
+      const count=cart.reduce((s,i)=>s+i.quantity,0);
+      document.getElementById('cartCount').innerText=count;
+      document.getElementById('cartIcon').setAttribute('aria-label','Giỏ hàng, '+count+' sản phẩm');
+      document.getElementById('stickyCartBtn').setAttribute('aria-label','Giỏ hàng, '+count+' sản phẩm');
+    }
+    function addToCart(productId, size, quantity, openDrawer = true) {
+        if(hasCartMutationLock())return;
+        const prod = Object.hasOwn(productsDB,productId) ? productsDB[productId] : null;
+        if (!prod || !prod.prices || Object.keys(prod.prices).length === 0) {
+            showToast("Sản phẩm này không thể đặt hàng trực tiếp. Vui lòng liên hệ để được tư vấn.", true);
+            return;
+        }
+        const price = Object.hasOwn(prod.prices,size)?prod.prices[size]:null;
+        if (!Number.isFinite(price)||price<=0) { showToast("Kích thước này chưa có giá. Vui lòng chọn kích thước khác.", true); return; }
+        const existing = cart.find(item => item.id === productId && item.size === size);
+        if (!Number.isInteger(quantity)||quantity<1||(existing?.quantity||0)+quantity>MAX_QTY) {showToast("Số lượng tối đa mỗi kích thước là 99.",true);return;}
+        if (existing) existing.quantity += quantity;
+        else cart.push({ id: productId, size, quantity, price, name: prod.name, img: prod.img });
+        saveCart();
+        showToast(`Đã thêm ${quantity} ${prod.name} (${size}) vào giỏ!`);
+        trackAddToCart(productId, size, quantity, price);
+        if (openDrawer) openMiniCart();
+    }
+    function formatPrice(p) { return p.toLocaleString('vi-VN') + 'đ'; }
+    
+    function cartSummary(){
+      const total=cart.reduce((sum,x)=>sum+x.price*x.quantity,0);
+      const original=cart.reduce((sum,x)=>sum+Math.max(x.price,productsDB[x.id]?.oldPrices?.[x.size]||x.price)*x.quantity,0);
+      return `<div class="v41-cart-summary"><div><span>Giá niêm yết</span><span>${formatPrice(original)}</span></div><div class="v41-saved"><span>Tiết kiệm</span><strong>${formatPrice(original-total)}</strong></div><div class="v41-final"><span>Tạm tính</span><span>${formatPrice(total)}</span></div><small>Chưa gồm phí giao hàng nếu có. Cửa hàng sẽ xác nhận trước khi giao.</small></div>`;
+    }
+    function renderCartViewFunc() {
+        const container = document.getElementById('cartItemsList'), totalContainer = document.getElementById('cartTotal');
+        document.getElementById('proceedToCheckoutBtn').disabled=!cart.length;
+        if (!cart.length) { document.getElementById('checkoutFormContainer').style.display='none'; container.innerHTML = '<div class="empty-cart">🛒 Giỏ hàng trống!</div>'; totalContainer.innerHTML = ''; return; }
+        let html = '', total = 0;
+        cart.forEach((item, idx) => {
+            let it = item.price * item.quantity; total += it;
+            html += `<div class="cart-item"><div class="cart-item-info"><img src="${displayThumb(item.img)}" alt="${item.name}" width="60" height="60"><div class="cart-item-details"><strong>${item.name}</strong><br>${item.size}<br>${formatPrice(item.price)}<br><a class="v41-cart-link" href="${siteHref(productPath(item.id,item.size))}" data-v21-open="${item.id}" data-variant="${item.size}">Xem sản phẩm</a></div></div><div class="cart-item-actions"><button class="qty-down" data-index="${idx}" aria-label="Giảm số lượng">-</button><span>${item.quantity}</span><button class="qty-up" data-index="${idx}" aria-label="Tăng số lượng">+</button><button class="remove-item" data-index="${idx}" aria-label="Xóa sản phẩm">Xóa</button></div><div class="cart-item-price">${formatPrice(it)}</div></div>`;
+        });
+        container.innerHTML = html;
+        totalContainer.innerHTML = `${cartSummary()}<button id="clearCartBtn" class="btn-clear-cart">Xóa tất cả</button>`;
+    }
+
+    function openMiniCart() {
+        if(!document.getElementById('miniCartDrawer').classList.contains('open'))miniCartReturnFocus=document.activeElement;
+        renderMiniCart();
+        document.getElementById('miniCartDrawer').classList.add('open');
+        document.getElementById('miniCartClose').focus({preventScroll:true});
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMiniCart() {
+        if(!document.getElementById('miniCartDrawer').classList.contains('open'))return;
+        document.getElementById('miniCartDrawer').classList.remove('open');
+        document.body.style.overflow = '';
+        if(miniCartReturnFocus?.isConnected)miniCartReturnFocus.focus({preventScroll:true});
+        miniCartReturnFocus=null;
+    }
+    function renderMiniCart() {
+        const body = document.getElementById('miniCartBody');
+        const totalEl = document.getElementById('miniCartTotal');
+        const checkoutBtn = document.getElementById('miniCartCheckout');
+        if (!cart.length) {
+            body.innerHTML = '<div class="mini-cart-empty"><i class="fas fa-shopping-basket"></i>Giỏ hàng trống<br><small style="font-size:0.8rem; color:#8a9bb0">Hãy chọn sản phẩm yêu thích nhé!</small></div>';
+            totalEl.innerHTML = '';
+            checkoutBtn.disabled = true;
+            checkoutBtn.style.opacity = '0.5';
+            return;
+        }
+        let total = 0;
+        body.innerHTML = cart.map((item, idx) => {
+            const sub = item.price * item.quantity;
+            total += sub;
+            return `<div class="mini-cart-item">
+                <img src="${displayThumb(item.img)}" alt="${item.name}">
+                <div class="mini-cart-item-info">
+                    <div class="mini-cart-item-name">${item.name}</div>
+                    <div class="mini-cart-item-size">${item.size}</div>
+                    <div class="mini-cart-item-price">${formatPrice(sub)}</div>
+                    <div class="mini-cart-item-qty">
+                        <button onclick="changeMiniCartQty(${idx},-1)" aria-label="Giảm">−</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="changeMiniCartQty(${idx},1)" aria-label="Tăng">+</button>
+                        <button class="mini-cart-remove" onclick="removeMiniCartItem(${idx})" aria-label="Xóa"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+        totalEl.innerHTML = cartSummary();
+        checkoutBtn.disabled = false;
+        checkoutBtn.style.opacity = '1';
+    }
+    window.changeMiniCartQty = function(index, delta) {
+        if(hasCartMutationLock()||!Number.isInteger(index)||![-1,1].includes(delta))return;
+        if (!cart[index] || cart[index].quantity + delta < 1 || cart[index].quantity + delta > MAX_QTY) return;
+        cart[index].quantity += delta;
+        saveCart();
+        renderMiniCart();
+        if (document.getElementById('cartView').style.display === 'block') renderCartViewFunc();
+    };
+    window.removeMiniCartItem = function(index) {
+        if(hasCartMutationLock()||!Number.isInteger(index)||!cart[index])return;
+        cart.splice(index, 1);
+        saveCart();
+        renderMiniCart();
+        if (document.getElementById('cartView').style.display === 'block') renderCartViewFunc();
+    };
+    document.getElementById('miniCartClose')?.addEventListener('click', closeMiniCart);
+    document.getElementById('miniCartOverlay')?.addEventListener('click', closeMiniCart);
+    document.getElementById('miniCartContinue')?.addEventListener('click', closeMiniCart);
+    document.getElementById('miniCartCheckout')?.addEventListener('click', function() {
+        closeMiniCart();
+        navigateTo('/gio-hang', 'Giỏ hàng - Nệm Lê Gia', { type: 'cart', openCheckout: true });
+    });
+
+    document.getElementById('cartItemsList').addEventListener('click', function(e) {
+        const target = e.target.closest('button');
+        if (!target||hasCartMutationLock()) return;
+        const idx = target.dataset.index;
+        if (idx === undefined) return;
+        const index = parseInt(idx);
+        if(!cart[index]) return;
+        
+        if (target.classList.contains('qty-down')) {
+            if (cart[index].quantity > 1) { cart[index].quantity--; }
+            else if (confirm('Xóa sản phẩm này?')) { cart.splice(index, 1); }
+            else { return; }
+            saveCart(); renderCartViewFunc();
+        } else if (target.classList.contains('qty-up')) {
+            if(cart[index].quantity>=MAX_QTY)return; cart[index].quantity++; saveCart(); renderCartViewFunc();
+        } else if (target.classList.contains('remove-item')) {
+            if (confirm('Xóa sản phẩm này?')) { 
+                cart.splice(index, 1); 
+                saveCart(); 
+                renderCartViewFunc(); 
+            }
+        }
+    });
+
+    document.getElementById('cartTotal').addEventListener('click', function(e) {
+        if (e.target && e.target.id === 'clearCartBtn') {
+            if(hasCartMutationLock())return;
+            if (cart.length && confirm('Xóa toàn bộ giỏ?')) { 
+                cart = []; 
+                saveCart(); 
+                renderCartViewFunc(); 
+                showToast('Đã xóa giỏ hàng.'); 
+            }
+        }
+    });
+
+    document.getElementById('productGrid').addEventListener('click', function(e) {
+        const card = e.target.closest('.product-card'); if (!card || e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+        e.preventDefault(); openVariant(card.dataset.id,card.dataset.size||null);
+    });
+    document.getElementById('flashGrid').addEventListener('click', function(e) {
+        const card = e.target.closest('.flash-card'); if (!card || e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return; e.preventDefault();
+        const id = card.dataset.id;
+        if (id) { const prod = productsDB[id]; const newUrl = `/${prod.category}/${prod.slug}`; navigateTo(newUrl, `Nệm Lê Gia - ${prod.name}`, { type: 'product', productId: id }); }
+    });
+    document.getElementById('flashGrid').addEventListener('keydown', function(e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest('.flash-card'); if (!card) return;
+        e.preventDefault();
+        const id = card.dataset.id;
+        if (id) { const prod = productsDB[id]; const newUrl = `/${prod.category}/${prod.slug}`; navigateTo(newUrl, `Nệm Lê Gia - ${prod.name}`, { type: 'product', productId: id }); }
+    });
+
+    document.getElementById('relatedContainer').addEventListener('click', function(e) {
+        const card = e.target.closest('.related-card');
+        if (!card || e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return; e.preventDefault();
+        const id = card.dataset.id; const slug = card.dataset.slug; const category = card.dataset.category;
+        if (id) { const newUrl = `/${category}/${slug}`; navigateTo(newUrl, `Nệm Lê Gia - ${productsDB[id].name}`, { type: 'product', productId: id }); }
+    });
+    document.getElementById('relatedContainer').addEventListener('keydown', function(e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest('.related-card'); if (!card) return;
+        e.preventDefault();
+        const id = card.dataset.id; const slug = card.dataset.slug; const category = card.dataset.category;
+        if (id) { const newUrl = `/${category}/${slug}`; navigateTo(newUrl, `Nệm Lê Gia - ${productsDB[id].name}`, { type: 'product', productId: id }); }
+    });
+
+    function getAccessorySize(size) {
+        if (!size) return null;
+        const sizeMap = {
+            "1m x 2m": "1m0 x 2m",
+            "1m0 x 2m": "1m0 x 2m",
+            "1m2 x 2m": "1m2 x 2m",
+            "1m4 x 2m": "1m4 x 2m",
+            "1m6 x 2m": "1m6 x 2m",
+            "1m8 x 2m": "1m8 x 2m",
+            "2m x 2m": "2m0 x 2m",
+            "2m0 x 2m": "2m0 x 2m",
+            "2m2 x 2m": "2m2 x 2m",
+            "2m x 2m2": "2m2 x 2m"
+        };
+        const base = size.replace(/x\s*\d+cm/gi, '').trim().replace(/\s+/g, ' ');
+        if (sizeMap[base] && productsDB['bao-ve-nem'].prices[sizeMap[base]]) return sizeMap[base];
+        return null;
+    }
+
+    function renderRelatedProducts(category, currentId) {
+        if (category === 'khuyen-mai' || category === 'du-an' || category === 'phu-kien') { document.getElementById('relatedContainer').innerHTML = ''; return; }
+        const related = Object.keys(productsDB).filter(id => productsDB[id].category === category && id !== currentId).slice(0, 4);
+        if (related.length === 0) { document.getElementById('relatedContainer').innerHTML = ''; return; }
+        let html = `<div class="related-title">📌 Sản phẩm liên quan</div><div class="related-grid">`;
+        related.forEach(id => {
+            const p = productsDB[id];
+            const demoPrice = p.prices && Object.keys(p.prices).length ? p.prices[Object.keys(p.prices)[0]] : 0;
+            html += `<a class="related-card" href="${siteHref('/'+p.category+'/'+p.slug)}" data-id="${id}" data-slug="${p.slug}" data-category="${p.category}"><img class="related-img" src="${displayThumb(p.img)}" alt="${p.name}" width="300" height="300" loading="lazy" decoding="async"><div class="related-info"><div class="related-name">${p.name}</div><div class="related-price">${demoPrice ? formatPrice(demoPrice) : ''}</div></div></a>`;
+        });
+        html += `</div>`;
+        document.getElementById('relatedContainer').innerHTML = html;
+    }
+
+    function renderTrustSection() {
+        const html = `
+            <h3><i class="fas fa-shield-alt"></i> Vì sao khách tin chọn Nệm Lê Gia?</h3>
+            <div class="trust-detail-list">
+                <div class="trust-detail-item"><i class="fas fa-certificate"></i> <span><strong>100% hàng chính hãng</strong>, có tem bảo hành</span></div>
+                <div class="trust-detail-item"><i class="fas fa-undo-alt"></i> <span><strong>Đổi trả</strong> theo chính sách công bố</span></div>
+                <div class="trust-detail-item"><i class="fas fa-truck"></i> <span><strong>Giao hàng tận giường</strong></span></div>
+                <div class="trust-detail-item"><i class="fas fa-shield-alt"></i> <span><strong>Bảo hành chính hãng</strong> theo từng dòng nệm</span></div>
+                <div class="trust-detail-item"><i class="fas fa-store"></i> <span><strong>Showroom</strong> tại 123 Bùi Trang Chước, Đà Nẵng</span></div>
+            </div>
+        `;
+        const container = document.getElementById('trustContainer');
+        if (container) container.innerHTML = html;
+    }
+
+    function renderProductDetail() {
+        const prod = productsDB[currentProductId];
+        rememberRecent(currentProductId,currentSize);
+        const isProject = prod.category === 'du-an';
+        const hasPrice = prod.prices && Object.keys(prod.prices).length > 0;
+        const imageList = prod.images || [prod.img];
+        const mainImg = imageList[currentImageIndex] || imageList[0];
+        let imagesHtml = `<div class="detail-image-gallery"><img class="detail-img" id="mainImage" decoding="async" src="${displayImage(mainImg)}" alt="${prod.name}" width="500" height="500" fetchpriority="high">${imageList.length > 1 ? `<div class="thumbnail-list" style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">${imageList.map((url, idx) => `<img src="${displayImage(url)}" alt="${prod.name} - ảnh ${idx+1}" style="width:70px; height:70px; object-fit:cover; border-radius:12px; cursor:pointer; border:2px solid ${idx===currentImageIndex?'#d63384':'transparent'};" data-index="${idx}" class="thumb-img" loading="lazy" decoding="async">`).join('')}</div>` : ''}</div>`;
+        let detailHtml = `<div class="product-grid-detail"><div>${imagesHtml}</div><div>`;
+        detailHtml += `<div class="v21-breadcrumb"><button type="button" class="v21-text" id="detailBrowse">Danh mục</button> / ${categoryLabel(prod.category)}</div><h1 class="product-title">${prod.name}</h1>`;
+        if(hasPrice) detailHtml+=`<p class="v21-detail-meta">${categoryLabel(prod.category)} · ${Object.keys(prod.prices).length} lựa chọn kích thước / độ dày</p>`;
+        if (isProject) { detailHtml += `<div style="margin:16px 0;">${prod.desc}</div>`; }
+        else {
+            
+            if (hasPrice) {
+                const price = prod.prices[currentSize]; const oldPrice = prod.oldPrices[currentSize]; const savePercent = prod.discountPercent; const sizeOptions = Object.keys(prod.prices);
+                detailHtml += `<div><strong>Chọn kích thước:</strong><div class="size-chips" id="detailSizeChips">${sizeOptions.map(sz => `<button type="button" class="chip ${sz === currentSize ? 'selected' : ''}" data-size="${sz}" aria-pressed="${sz===currentSize}">${sz}</button>`).join('')}</div></div>`;
+                detailHtml += `<div class="price-wrapper"><span class="old-price">${formatPrice(oldPrice)}</span><span class="discount-price">${formatPrice(price)}</span><span class="saving-badge">Tiết kiệm ${savePercent}% · ${formatPrice(oldPrice-price)}</span></div>`;
+                detailHtml += `<div class="v21-selected-spec"><span>Kích thước đã chọn</span><strong>${currentSize}</strong></div>`;
+                detailHtml += `<div class="quantity-selector"><button id="qtyMinus" aria-label="Giảm số lượng">-</button><span id="qtyValue" aria-live="polite">${currentQuantity}</span><button id="qtyPlus" aria-label="Tăng số lượng">+</button></div>`;
+                detailHtml += `<button class="btn-add-to-cart" id="addToCartBtn"><i class="fas fa-cart-plus" aria-hidden="true"></i> Thêm vào giỏ</button><button class="btn-buy-now" id="quickBuyBtn">Mua nhanh</button>`;
+                detailHtml += `<div class="v41-contact">Cần xác nhận kích thước hoặc độ êm? <a href="tel:0905513984">Gọi tư vấn</a> · <a href="https://zalo.me/0905513984" target="_blank" rel="noopener noreferrer">Chat Zalo</a></div>`;
+                detailHtml += `<button type="button" class="v21-outline v21-detail-compare" data-compare-id="${currentProductId}" aria-pressed="${compareIds.includes(currentProductId)}">${compareIds.includes(currentProductId)?'✓ Đã chọn so sánh':'+ Thêm vào so sánh'}</button>`;
+                
+                detailHtml += `
+                    <div class="return-policy-banner">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <strong>Đổi trả theo chính sách công bố</strong>
+                            <span>Giao hàng tận nơi.</span>
+                        </div>
+                    </div>
+                `;
+
+                if (prod.category !== 'phu-kien' && prod.category !== 'du-an') {
+                    const accSize = getAccessorySize(currentSize);
+                    const protectorPrice = productsDB['bao-ve-nem'].prices[accSize] || 0;
+                    const topperPrice = productsDB['topper'].prices[accSize] || 0;
+                    
+                    if(protectorPrice > 0 && topperPrice > 0) {
+                        detailHtml += `
+                        <div class="combo-section">
+                            <div class="combo-title"><i class="fas fa-gift" style="color:#d63384"></i> Khách hàng thường mua kèm:</div>
+                            <div class="combo-item">
+                                <div class="combo-info">
+                                    <img src="${displayThumb(productsDB['bao-ve-nem'].img)}" alt="Bảo vệ nệm chống bẩn" width="40" height="40" loading="lazy">
+                                    <div>
+                                        <div class="combo-name">Bảo vệ nệm (chống bẩn)</div>
+                                        <div class="combo-price">${formatPrice(protectorPrice)}</div>
+                                    </div>
+                                </div>
+                                <button class="btn-add-combo" onclick="addToCart('bao-ve-nem', '${accSize}', 1, false)">Thêm</button>
+                            </div>
+                            <div class="combo-item">
+                                <div class="combo-info">
+                                    <img src="${displayThumb(productsDB['topper'].img)}" alt="Topper nệm cao cấp" width="40" height="40" loading="lazy">
+                                    <div>
+                                        <div class="combo-name">Topper nệm cao cấp</div>
+                                        <div class="combo-price">${formatPrice(topperPrice)}</div>
+                                    </div>
+                                </div>
+                                <button class="btn-add-combo" onclick="addToCart('topper', '${accSize}', 1, false)">Thêm</button>
+                            </div>
+                        </div>`;
+                    }
+                }
+            } else {
+                detailHtml += `<p style="color:#c73e1d; font-weight:600; margin-top:20px;">Vui lòng liên hệ để được báo giá và tư vấn dự án.</p><button class="btn-hero" onclick="window.location.href='tel:0905513984'" style="margin-top:16px;">📞 Gọi tư vấn ngay</button>`;
+            }
+        }
+        detailHtml += `</div></div>`;
+        if(!isProject) detailHtml += `<section class="v2-description"><h2>Thông tin sản phẩm</h2>${prod.desc}</section>`;
+        document.getElementById("productDetailSection").innerHTML = detailHtml;
+        document.getElementById('detailBrowse')?.addEventListener('click',()=>{navigateTo('/','Trang chủ - Nệm Lê Gia',{type:'home'});document.getElementById('productListTitle').scrollIntoView({block:'start'});});
+        document.querySelectorAll('.thumb-img').forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                document.getElementById('mainImage').removeAttribute('data-fallback'); document.getElementById('mainImage').src = this.src;
+                currentImageIndex = parseInt(this.dataset.index);
+                document.querySelectorAll('.thumb-img').forEach(t => t.style.borderColor = 'transparent');
+                this.style.borderColor = '#d63384';
+            });
+        });
+        if (!isProject && hasPrice) {
+            document.getElementById("detailSizeChips")?.addEventListener('click', function(e) {
+                const chip = e.target.closest('.chip'); if (!chip) return;
+                currentSize = chip.dataset.size;
+                history.replaceState({type:'product',productId:currentProductId,size:currentSize},'',siteHref(productPath(currentProductId,currentSize)));
+                currentQuantity = 1;
+                renderProductDetail(); renderTrustSection(); renderRelatedProducts(prod.category, currentProductId);
+            });
+            document.getElementById("qtyMinus")?.addEventListener('click', function() { if (currentQuantity > 1) { currentQuantity--; document.getElementById("qtyValue").innerText = currentQuantity; } });
+            document.getElementById("qtyPlus")?.addEventListener('click', function() { if(currentQuantity>=MAX_QTY)return; currentQuantity++; document.getElementById("qtyValue").innerText = currentQuantity; });
+            document.getElementById("addToCartBtn")?.addEventListener('click', function() { addToCart(currentProductId, currentSize, currentQuantity); });
+            document.getElementById("quickBuyBtn")?.addEventListener('click', function() { openQuickBuyModal(); });
+        }
+        
+        if (!isProject && hasPrice) {
+            const schemaId = 'dynamic-product-schema';
+            const oldSchema = document.getElementById(schemaId);
+            if (oldSchema) oldSchema.remove();
+            const plainDesc = prod.desc.replace(/<[^>]*>?/gm, '');
+            const priceValue = prod.prices[currentSize];
+            const schemaData = {
+                "@context": "https://schema.org/",
+                "@type": "Product",
+                "name": prod.name,
+                "image": imageList.map(seoImage),
+                "description": plainDesc,
+                "offers": {
+                    "@type": "Offer",
+                    "url": SEO_BASE+canonicalPath("/"+prod.category+"/"+prod.slug),
+                    "priceCurrency": "VND",
+                    "price": priceValue,
+                    "itemCondition": "https://schema.org/NewCondition"
+                }
+            };
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.id = schemaId;
+            script.textContent = JSON.stringify(schemaData);
+            document.head.appendChild(script);
+        }
+
+        bindLightboxEvents();
+        renderTrustSection();
+        renderRelatedProducts(prod.category, currentProductId);
+    }
+
+    let lightboxImages = [];
+    let currentLightboxIndex = 0;
+    function openLightbox(index) {
+        const modal = document.getElementById('lightboxModal'); const img = document.getElementById('lightboxImage'); const caption = document.getElementById('lightboxCaption');
+        if (!modal || !img) return; if (!lightboxImages.length) return;
+        if (index < 0) index = lightboxImages.length - 1; if (index >= lightboxImages.length) index = 0;
+        currentLightboxIndex = index; img.src = displayImage(lightboxImages[index]);
+        caption.textContent = `Ảnh ${index+1} / ${lightboxImages.length}`;
+        modal.classList.add('active'); document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() { const modal = document.getElementById('lightboxModal'); if (modal) modal.classList.remove('active'); document.body.style.overflow = ''; }
+    function changeLightbox(direction) { openLightbox(currentLightboxIndex + direction); }
+    function bindLightboxEvents() {
+        const mainImage = document.getElementById('mainImage');
+        if (mainImage) { 
+            mainImage.addEventListener('click', function() { 
+                const prod = productsDB[currentProductId]; 
+                if (prod) { 
+                    lightboxImages = prod.images || [prod.img]; 
+                    openLightbox(currentImageIndex);
+                } 
+            }); 
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const modal = document.getElementById('lightboxModal'); const closeBtn = document.getElementById('lightboxClose'); const prevBtn = document.getElementById('lightboxPrev'); const nextBtn = document.getElementById('lightboxNext');
+        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+        if (prevBtn) prevBtn.addEventListener('click', function() { changeLightbox(-1); });
+        if (nextBtn) nextBtn.addEventListener('click', function() { changeLightbox(1); });
+        if (modal) {
+            modal.addEventListener('click', function(e) { if (e.target === modal) closeLightbox(); });
+            document.addEventListener('keydown', function(e) {
+                if (!modal.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') changeLightbox(-1);
+                if (e.key === 'ArrowRight') changeLightbox(1);
+            });
+        }
+    });
+
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slideshow-slide');
+    const dotsContainer = document.getElementById('slideDots');
+    function showSlide(n) { if (!slides.length) return; slideIndex = (n + slides.length) % slides.length;const img=slides[slideIndex].querySelector('img');if(img?.dataset.src&&!img.getAttribute('src')){if(img.dataset.srcset){img.srcset=img.dataset.srcset;img.sizes='(max-width:640px) 100vw, 60vw';}img.src=img.dataset.src;} slides.forEach((slide, i) => { slide.classList.toggle('active', i === slideIndex); }); if (dotsContainer) { const dots = document.querySelectorAll('.dot'); dots.forEach((dot, i) => { dot.classList.toggle('active', i === slideIndex); }); } }
+    function nextSlide() { showSlide(slideIndex + 1); }
+    function prevSlide() { showSlide(slideIndex - 1); }
+    function createDots() {
+        if (!dotsContainer) return; dotsContainer.innerHTML = '';
+        slides.forEach((_, i) => { const dot = document.createElement('button'); dot.type="button"; dot.classList.add('dot'); if (i === slideIndex) dot.classList.add('active'); dot.setAttribute('role', 'tab'); dot.setAttribute('aria-label', `Slide ${i+1}`); dot.addEventListener('click', () => showSlide(i)); dotsContainer.appendChild(dot); });
+    }
+    document.getElementById('slidePrev')?.addEventListener('click', prevSlide);
+    document.getElementById('slideNext')?.addEventListener('click', nextSlide);
+    createDots();
+
+    let currentFilter = "all", currentSearch = null;
+    const compareIds=[], compareVariants=new Map();
+    const categoryLabels={'cao-su-thien-nhien':'Cao su thiên nhiên','cao-su-tong-hop':'Cao su tổng hợp / foam','bong-ep':'Bông ép','lo-xo-tui':'Lò xo túi','khuyen-mai':'Khuyến mãi','phu-kien':'Phụ kiện','du-an':'Dự án'};
+    function categoryLabel(cat){return categoryLabels[cat]||cat;}
+    function parseVariant(size) {
+        const m=/^(\d+)m(\d*)\s*x\s*(\d+)m(\d*)(?:\s*x\s*(\d+)cm)?$/i.exec(size.trim());
+        if(!m)return null;
+        const width=Number(m[1])*100+Number((m[2]||'').padEnd(2,'0')),length=Number(m[3])*100+Number((m[4]||'').padEnd(2,'0'));
+        return {bed:width+'x'+length,width,length,thickness:m[5]?Number(m[5]):null};
+    }
+    function matchingVariants(p,{bed='',thickness='',min=0,max=Infinity,inclusiveMax=false}={}) {
+        return Object.keys(p.prices||{}).filter(size=>{
+            const v=parseVariant(size),price=p.prices[size];
+            return Number.isFinite(price)&&price>=min&&(inclusiveMax?price<=max:price<max)&&(!bed||v?.bed===bed)&&(!thickness||v?.thickness===Number(thickness));
+        }).sort((a,b)=>p.prices[a]-p.prices[b]);
+    }
+    function variantFilters() {
+        const [lo,hi]=(document.getElementById('filterBudget').value||'').split(':');
+        return {bed:document.getElementById('filterBed').value,thickness:document.getElementById('filterThickness').value,min:Number(lo)||0,max:hi?Number(hi):Infinity};
+    }
+    function openVariant(id,size) {
+        const p=productsDB[id]; if(!p)return;
+        navigateTo(productPath(id,size),'Nệm Lê Gia - '+p.name,{type:'product',productId:id,size});
+    }
+    function renderFilteredProducts() {
+        const grid=document.getElementById('productGrid'), filters=variantFilters();
+        const active=!!(filters.bed||filters.thickness||filters.min||Number.isFinite(filters.max));
+        let ids=currentSearch!==null?searchProducts(currentSearch):Object.keys(productsDB).filter(id=>{
+          const cat=productsDB[id].category;
+          if(['khuyen-mai','du-an','phu-kien'].includes(currentFilter))return cat===currentFilter;
+          if(currentFilter==='all')return !['du-an','phu-kien'].includes(cat);
+          return cat===currentFilter;
+        });
+        const rows=ids.map(id=>({id,p:productsDB[id],sizes:matchingVariants(productsDB[id],filters)})).filter(r=>r.sizes.length||(!active&&!Object.keys(r.p.prices||{}).length));
+        const price=r=>r.sizes.length?r.p.prices[r.sizes[0]]:Infinity;
+        const sort=document.getElementById('sortProducts').value;
+        if(sort==='asc')rows.sort((a,b)=>price(a)-price(b));
+        if(sort==='desc')rows.sort((a,b)=>(Number.isFinite(price(b))?price(b):0)-(Number.isFinite(price(a))?price(a):0));
+        if(sort==='discount')rows.sort((a,b)=>(b.p.discountPercent||0)-(a.p.discountPercent||0));
+        document.getElementById('productListTitle').textContent=currentSearch!==null?'Kết quả: '+currentSearch:currentFilter==='all'?'Danh mục sản phẩm':categoryLabel(currentFilter);
+        document.getElementById('resultCount').textContent=rows.length+' sản phẩm';
+        document.getElementById('filterExplanation').textContent=active?'Giá hiển thị là giá thấp nhất trong các biến thể thỏa mãn đồng thời bộ lọc.':'';
+        grid.innerHTML=rows.length?rows.map(({id,p,sizes})=>{
+          const size=sizes[0],pay=size?p.prices[size]:0,old=p.oldPrices?.[size];
+          return `<article class="v21-product-tile"><a class="product-card" href="${siteHref(productPath(id,size))}" data-id="${id}" data-size="${size||''}">${p.discountPercent?`<div class="discount-badge">-${p.discountPercent}%</div>`:''}<img class="card-img" src="${displayThumb(p.img)}" alt="${p.name}" width="400" height="400" loading="lazy" decoding="async"><div class="card-info"><span class="v21-category">${categoryLabel(p.category)}</span><div class="card-title">${p.name}</div><div class="card-price">${pay?(active?'':'Từ ')+formatPrice(pay):'Liên hệ báo giá'}</div>${old&&old>pay?`<div class="v2-old-price">${formatPrice(old)}</div>`:''}${size?`<div class="v21-size-caption">${size}</div>`:''}<span class="v2-card-link">Xem chi tiết →</span></div></a>${size?`<button class="v21-compare-toggle" type="button" data-compare-id="${id}" data-compare-size="${size}" aria-pressed="${compareIds.includes(id)}">${compareIds.includes(id)?'✓ Đã chọn so sánh':'+ So sánh'}</button>`:''}</article>`;
+        }).join(''):'<div class="v21-empty">Không có sản phẩm phù hợp. Hãy thử thay đổi kích thước hoặc khoảng giá.</div>';
+    }
+
+    function renderFlashSale() {
+        const allIds = Object.keys(productsDB).filter(id => productsDB[id].category !== 'khuyen-mai' && productsDB[id].category !== 'du-an' && productsDB[id].category !== 'phu-kien');
+        const sorted = allIds.sort((a,b) => productsDB[b].discountPercent - productsDB[a].discountPercent);
+        const flashIds = sorted.slice(0, 4);
+        const grid = document.getElementById("flashGrid");
+        grid.innerHTML = flashIds.map(id => {
+            const p = productsDB[id];
+            const demoPrice = p.prices && Object.keys(p.prices).length ? p.prices[Object.keys(p.prices)[0]] : 0;
+            const oldPrice = p.oldPrices ? p.oldPrices[Object.keys(p.oldPrices)[0]] : 0;
+            return `<a class="flash-card" href="${siteHref('/'+p.category+'/'+p.slug)}" data-id="${id}" data-slug="${p.slug}" data-category="${p.category}"><div class="flash-badge">🔥 -${p.discountPercent}%</div><img class="flash-img" src="${displayThumb(p.img)}" alt="${p.name}" width="300" height="300" loading="lazy" decoding="async"><div class="flash-info"><div class="flash-name">${p.name}</div><div class="flash-price">${formatPrice(demoPrice)} <span class="flash-old-price">${formatPrice(oldPrice)}</span></div></div></a>`;
+        }).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+            this.classList.add('active'); this.setAttribute('aria-selected', 'true');
+            currentSearch=null; currentFilter = this.dataset.filter; if(document.body.classList.contains('v22-category-view')){if(currentFilter==='all')navigateTo('/','Trang chủ - Nệm Lê Gia',{type:'home'});else navigateTo('/danh-muc/'+currentFilter,categoryLabel(currentFilter),{type:'category',category:currentFilter});}else renderFilteredProducts();
+        });
+    });
+
+    document.getElementById("sortProducts").addEventListener("change",renderFilteredProducts);
+    const searchInput = document.getElementById("smartSearch");
+    const suggestionsBox = document.getElementById("suggestionsBox");
+    const categoryKeywords = {
+        "cao-su-thien-nhien": ["cao su thiên nhiên", "nệm cao su thiên nhiên", "cao su tự nhiên", "nệm cao su tự nhiên", "cao su thiên", "thiên nhiên"],
+        "cao-su-tong-hop": ["cao su tổng hợp", "nệm cao su tổng hợp", "cao su tổng", "tổng hợp", "comfort", "foam"],
+        "bong-ep": ["bông ép", "nệm bông ép", "bong ep"],
+        "lo-xo-tui": ["lò xo túi", "nệm lò xo túi", "lò xo", "nệm lò xo", "lò xo tui"],
+        "khuyen-mai": ["khuyến mãi", "lotus", "premium"],
+        "du-an": ["dự án", "nệm dự án", "chăn ga gối dự án", "khách sạn", "căn hộ"],
+        "phu-kien": ["phụ kiện", "bảo vệ nệm", "chống thấm", "topper"]
+    };
+    function getCategoryFromKeyword(keyword) {
+        const lower = normText(keyword.trim());
+        for (let category in categoryKeywords) { for (let phrase of categoryKeywords[category]) { if (lower.includes(normText(phrase))) return category; } }
+        return null;
+    }
+    function getSearchableText(prod) {
+        let text = prod.name + ' ' + prod.category;
+        if (prod.keywords) text += ' ' + prod.keywords.join(' ');
+        return normText(text);
+    }
+    function searchProducts(keyword) {
+        const q=normText(keyword.trim()); if(!q)return [];
+        const tokens=q.split(/\s+/), category=getCategoryFromKeyword(q);
+        return Object.entries(productsDB).map(([id,p])=>{
+          const name=normText(p.name), hay=getSearchableText(p)+' '+normText(p.category.replace(/-/g,' ')+' '+id+' '+Object.keys(p.prices||{}).join(' '));
+          const exact=name.includes(q)||normText(id)===q;
+          const all=tokens.every(w=>hay.includes(w));
+          const onlyCategory=category&&categoryKeywords[category].some(w=>normText(w)===q)&&p.category===category;
+          return {id,score:exact?1000:all?100+tokens.filter(w=>name.includes(w)).length*10:onlyCategory?50:0};
+        }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.id);
+    }
+    searchInput.addEventListener("input", function() {
+        const keyword = this.value;
+        if (keyword.length < 2) { suggestionsBox.classList.remove("active"); return; }
+        const results = searchProducts(keyword);
+        if (results.length === 0) { suggestionsBox.innerHTML = `<div class="suggestion-empty">Không tìm thấy sản phẩm phù hợp.</div>`; suggestionsBox.classList.add("active"); return; }
+        const limited = results.slice(0, 6); let html = '';
+        limited.forEach(id => {
+            const prod = productsDB[id];
+            const demoPrice = prod.prices && Object.keys(prod.prices).length ? prod.prices[Object.keys(prod.prices)[0]] : 0;
+            html += `<button type="button" class="suggestion-item" data-id="${id}"><img src="${displayThumb(prod.img)}" alt="${prod.name}" width="40" height="40" loading="lazy" decoding="async"><div class="suggestion-info"><div class="suggestion-name">${prod.name}</div><div class="suggestion-meta">${prod.category.replace(/-/g, ' ')} ${demoPrice ? '• ' + formatPrice(demoPrice) : ''}</div></div></button>`;
+        });
+        suggestionsBox.innerHTML = html; suggestionsBox.classList.add("active");
+    });
+    suggestionsBox.addEventListener("click", function(e) {
+        const item = e.target.closest(".suggestion-item"); if (!item) return;
+        const id = item.dataset.id;
+        if (id && productsDB[id]) { const prod = productsDB[id]; searchInput.value = prod.name; suggestionsBox.classList.remove("active"); const newUrl = `/${prod.category}/${prod.slug}`; navigateTo(newUrl, `Nệm Lê Gia - ${prod.name}`, { type: 'product', productId: id }); }
+    });
+    document.addEventListener("click", function(e) { if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) { suggestionsBox.classList.remove("active"); } });
+    function runSearch(){
+      const q=searchInput.value.trim(); if(!q){showToast("Vui lòng nhập từ khóa.",true);return;}
+      suggestionsBox.classList.remove("active"); resetAdvanced(); currentSearch=q; currentFilter='all';
+      document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');});
+      navigateTo('/','Trang chủ - Nệm Lê Gia',{type:'home'});
+      renderFilteredProducts(); document.getElementById('productListTitle').scrollIntoView({block:'center'});
+    }
+    document.getElementById("searchBtn").addEventListener("click",runSearch);
+    searchInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch();}if(e.key==='Escape')suggestionsBox.classList.remove("active");});
+
+    document.getElementById("stickyCartBtn")?.addEventListener("click", () => navigateTo('/gio-hang', 'Giỏ hàng - Nệm Lê Gia', { type: 'cart' }));
+    document.getElementById("cartIcon")?.addEventListener("click", openMiniCart);
+    document.getElementById("cartIcon")?.addEventListener("keydown", function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMiniCart(); }
+    });
+    document.getElementById("stickyZaloBtn")?.addEventListener("click", function(e) {
+        gtag('event','contact',{method:'Zalo'}); if (marketingAllowed && typeof fbq !== 'undefined') { fbq('track', 'Contact', { content_name: 'Zalo', content_category: 'contact' }); }
+    });
+    document.getElementById("stickyMessengerBtn")?.addEventListener("click", function(e) {
+        gtag('event','contact',{method:'Messenger'}); if (marketingAllowed && typeof fbq !== 'undefined') { fbq('track', 'Contact', { content_name: 'Messenger', content_category: 'contact' }); }
+    });
+    document.getElementById("stickyCallBtn")?.addEventListener("click", function(e) {
+        gtag('event','contact',{method:'Call'}); if (marketingAllowed && typeof fbq !== 'undefined') { fbq('track', 'Contact', { content_name: 'Call', content_category: 'contact' }); }
+    });
+    document.getElementById("floatingZalo")?.addEventListener("click", function() {
+        gtag('event','contact',{method:'Zalo'}); if (marketingAllowed && typeof fbq !== 'undefined') { fbq('track', 'Contact', { content_name: 'Zalo', content_category: 'contact' }); }
+    });
+    document.getElementById("floatingMessenger")?.addEventListener("click", function() {
+        gtag('event','contact',{method:'Messenger'}); if (marketingAllowed && typeof fbq !== 'undefined') { fbq('track', 'Contact', { content_name: 'Messenger', content_category: 'contact' }); }
+    });
+
+    document.getElementById("mobileMenuBtn")?.addEventListener("click", function() { const nav = document.getElementById("mobileNav"); nav.classList.toggle("open"); this.setAttribute('aria-expanded', nav.classList.contains('open')); });
+    document.querySelectorAll(".accordion-header").forEach(h => h.addEventListener("click", function() {
+        const content = this.nextElementSibling; content.classList.toggle("show");
+        const icon = this.querySelector("i");
+        if (icon) { icon.classList.toggle("fa-angle-down"); icon.classList.toggle("fa-angle-up"); }
+        this.setAttribute('aria-expanded', content.classList.contains('show'));
+    }));
+    document.getElementById("logoHome").addEventListener("click", e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();currentSearch=null;navigateTo('/', 'Trang chủ - Nệm Lê Gia', { type: 'home' });});
+    document.getElementById("logoHome").addEventListener("keydown", function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigateTo('/', 'Trang chủ - Nệm Lê Gia', { type: 'home' }); }
+    });
+    document.getElementById("backToHomeBtn").addEventListener("click", () => {currentSearch=null;navigateTo('/', 'Trang chủ - Nệm Lê Gia', { type: 'home' });});
+    document.getElementById("backToHomeFromCart").addEventListener("click", () => navigateTo('/', 'Trang chủ - Nệm Lê Gia', { type: 'home' }));
+    document.getElementById('heroAdvisor').addEventListener('click',()=>document.getElementById('openAdvisor').click());
+    document.getElementById("heroCta").addEventListener("click", () => {
+        document.getElementById("filterSection").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    document.querySelectorAll('.mega-col a, .mobile-category-items a, .promo-mega-dropdown a, .du-an-mega-dropdown a, .phu-kien-mega-dropdown a, .mobile-accordion-item .accordion-content a').forEach(link => {
+        const p=productsDB[link.dataset.product]; if(p)link.href=siteHref('/'+p.category+'/'+p.slug);
+        link.addEventListener('click', function(e) {
+            if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+            e.preventDefault();
+            const id = this.getAttribute('data-product');
+            if (id && productsDB[id]) { const prod = productsDB[id]; const newUrl = `/${prod.category}/${prod.slug}`; navigateTo(newUrl, `Nệm Lê Gia - ${prod.name}`, { type: 'product', productId: id }); }
+            if (window.innerWidth < 992) document.getElementById('mobileNav').classList.remove('open');
+        });
+    });
+
+    let quickBuyProduct = null, quickBuySize = null, quickBuyQuantity = 1;
+    function openQuickBuyModal() {
+        if(hasCartMutationLock())return;
+        quickReturnFocus=document.activeElement;
+        const prod = productsDB[currentProductId];
+        if (prod.category === 'du-an') { showToast("Sản phẩm này vui lòng liên hệ để được tư vấn.", true); return; }
+        quickBuyProduct = currentProductId; quickBuySize = currentSize; quickBuyQuantity = currentQuantity;
+        document.getElementById('quickSummary').textContent=prod.name+' · '+currentSize+' × '+currentQuantity+' · '+formatPrice(prod.prices[currentSize]*currentQuantity);
+        trackInitiateCheckout([{id:currentProductId,size:currentSize,quantity:currentQuantity,price:prod.prices[currentSize]}],prod.prices[currentSize]*currentQuantity);
+        document.getElementById('quickName').value = ''; document.getElementById('quickPhone').value = '';
+        document.getElementById('quickNotes').value = '';
+        document.getElementById('quickBuyModal').style.display = 'flex';
+        document.getElementById('quickName').focus();
+    }
+    function closeQuickBuy(){
+      if(document.getElementById('quickBuyModal').style.display!=='flex')return;
+      document.getElementById('quickBuyModal').style.display='none';
+      if(quickReturnFocus?.isConnected)quickReturnFocus.focus({preventScroll:true});
+      quickReturnFocus=null;
+    }
+    document.getElementById('closeModalBtn').addEventListener('click',closeQuickBuy);
+    window.addEventListener('click', (e) => { if (e.target === document.getElementById('quickBuyModal')) closeQuickBuy(); });
+    async function sendOrderRequest(orderData){
+      if(!LIVE)return {ok:true};
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),20000);
+      try{return await fetch(FORMSPREE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(orderData),signal:controller.signal});}
+      finally{clearTimeout(timer);}
+    }
+    function lockOrder(){orderInFlight=true; for(const id of ['quickSubmitBtn','orderSubmitBtn'])document.getElementById(id).disabled=true;}
+    function unlockOrder(){orderInFlight=false;for(const id of ['quickSubmitBtn','orderSubmitBtn'])document.getElementById(id).disabled=false;}
+    function validContact(name,phone,notes,maxNotes){
+      return name.length>=2&&name.length<=100&&PHONE_REGEX.test(phone)&&notes.length<=maxNotes;
+    }
+    async function submitQuickOrder(e) {
+        e.preventDefault();
+        if(orderInFlight||document.getElementById('quickSubmitBtn').disabled)return;
+        if (!quickBuyProduct || !productsDB[quickBuyProduct]) { showToast("Lỗi sản phẩm. Vui lòng thử lại.", true); return; }
+        if (!quickBuySize || !productsDB[quickBuyProduct].prices[quickBuySize]) { showToast("Lỗi kích thước. Vui lòng chọn lại.", true); return; }
+        const name = document.getElementById('quickName').value.trim().replace(/[\r\n]+/g,' ');
+        const phone = normalizePhone(document.getElementById('quickPhone').value);
+        const addr = "Sẽ gọi xác nhận"; 
+        const payment = document.querySelector('input[name="quickPayment"]:checked').value;
+        const notes = document.getElementById('quickNotes').value.trim();
+        if (!name || name.length < 2) { showToast("Vui lòng nhập họ tên (ít nhất 2 ký tự).", true); return; }
+        if (!phone) { showToast("Vui lòng nhập số điện thoại.", true); return; }
+        if (!PHONE_REGEX.test(phone)) { showToast("Số điện thoại không hợp lệ.", true); return; }
+        if(!validContact(name,phone,notes,500)||!['COD','Bank'].includes(payment)||!Number.isInteger(quickBuyQuantity)||quickBuyQuantity<1||quickBuyQuantity>MAX_QTY){showToast('Vui lòng kiểm tra lại thông tin đặt hàng.',true);return;}
+        const prod = productsDB[quickBuyProduct]; const price = prod.prices[quickBuySize]; const total = price * quickBuyQuantity;
+        const orderData = { name, phone, address: addr, payment: payment === 'COD' ? 'Thanh toán khi nhận hàng' : 'Chuyển khoản', notes, items: `${prod.name} (${quickBuySize}) x ${quickBuyQuantity} = ${formatPrice(total)}`, total: formatPrice(total), _subject: `Đơn hàng nhanh từ ${name}` };
+        const btn = document.getElementById('quickSubmitBtn');
+        lockOrder(); btn.innerHTML = '<span class="spinner"></span> Đang xử lý...';
+        try {
+            const res = await sendOrderRequest(orderData);
+            if (res.ok) { showToast(LIVE ? "Đã gửi yêu cầu. Cửa hàng sẽ liên hệ xác nhận." : "Đã thử thành công. Không có đơn hàng thật."); closeQuickBuy(); document.getElementById('quickOrderForm').reset(); trackPurchase(Date.now().toString(), total, [{ id: quickBuyProduct, name: prod.name, price: price, quantity: quickBuyQuantity }]); }
+            else showToast("Lỗi gửi đơn, thử lại.", true);
+        } catch (err) { showToast("Chưa xác nhận được việc gửi yêu cầu. Vui lòng liên hệ cửa hàng trước khi gửi lại.", true); }
+        finally { unlockOrder(); btn.innerHTML = 'Gửi thông tin'; }
+    }
+    document.getElementById('quickOrderForm').addEventListener('submit', submitQuickOrder);
+
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if(orderInFlight||document.getElementById('orderSubmitBtn').disabled)return;
+        cart=hydrateCart(cart);
+        if(!cart.length){renderCartViewFunc();showToast("Giỏ hàng trống.",true);return;}
+        if(cartUpdated){cartUpdated=false;saveCart();renderCartViewFunc();showToast("Giá đã cập nhật, vui lòng kiểm tra lại.",true);return;}
+        const name = document.getElementById("fullName").value.trim().replace(/[\r\n]+/g," ");
+        const phone = normalizePhone(document.getElementById("phone").value);
+        const addr = document.getElementById("address").value.trim();
+        const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+        const notes = document.getElementById("notes").value.trim();
+        if (!name || name.length < 2) { showToast("Vui lòng nhập họ tên (ít nhất 2 ký tự).", true); return; }
+        if (!phone) { showToast("Vui lòng nhập số điện thoại.", true); return; }
+        if (!PHONE_REGEX.test(phone)) { showToast("Số điện thoại không hợp lệ.", true); return; }
+        if (!addr || addr.length < 5) { showToast("Vui lòng nhập địa chỉ giao hàng.", true); return; }
+        if(!validContact(name,phone,notes,1000)||addr.length>300||!['COD','Bank'].includes(paymentMethod)){showToast('Vui lòng kiểm tra lại thông tin đặt hàng.',true);return;}
+        const orderSnapshot=cart.map(item=>({...item}));
+        let orderDetails = orderSnapshot.map(item => `${item.name} (${item.size}) x ${item.quantity} = ${formatPrice(item.price * item.quantity)}`).join('\n');
+        const total = cart.reduce((s,i) => s + i.price * i.quantity, 0);
+        const orderData = { name, phone, address: addr, payment: paymentMethod === 'COD' ? 'Thanh toán khi nhận hàng' : 'Chuyển khoản', notes, items: orderDetails, total: formatPrice(total), _subject: `Đơn hàng mới từ ${name}` };
+        const btn = document.getElementById('orderSubmitBtn');
+        lockOrder(); btn.innerHTML = '<span class="spinner"></span> Đang xử lý...';
+        try {
+            const res = await sendOrderRequest(orderData);
+            if (res.ok) {
+                showToast(LIVE ? "Đã gửi yêu cầu. Cửa hàng sẽ liên hệ xác nhận." : "Đã thử thành công. Không có đơn hàng thật.");
+                const cartCopy=orderSnapshot;
+                const latest=readSavedCart()??cart;
+                cart=latest.map(item=>{const ordered=orderSnapshot.find(x=>x.id===item.id&&x.size===item.size);return {...item,quantity:item.quantity-(ordered?.quantity||0)};}).filter(x=>x.quantity>0);
+                saveCart(); renderCartViewFunc();
+                document.getElementById("orderForm").reset(); document.getElementById("checkoutFormContainer").style.display = "none";
+                navigateTo('/', 'Trang chủ - Nệm Lê Gia', { type: 'home' });
+                trackPurchase(Date.now().toString(), total, cartCopy);
+            } else showToast("Có lỗi xảy ra, thử lại.", true);
+        } catch (err) { showToast("Chưa xác nhận được việc gửi yêu cầu. Vui lòng liên hệ cửa hàng trước khi gửi lại.", true); }
+        finally { unlockOrder(); btn.innerHTML = 'GỬI YÊU CẦU ĐẶT HÀNG'; }
+    });
+    document.getElementById("proceedToCheckoutBtn").addEventListener("click", function() {
+        if (cart.length === 0) showToast("Giỏ hàng trống.", true);
+        else { document.getElementById("checkoutFormContainer").style.display = "block"; trackInitiateCheckout(cart,cart.reduce((t,i)=>t+i.price*i.quantity,0)); document.getElementById("fullName").focus(); }
+    });
+    window.addEventListener('scroll', function() { document.getElementById('backToTopBtn').classList.toggle('show', window.scrollY > 300); });
+    document.getElementById('backToTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    document.getElementById('previewNotice').hidden=LIVE;
+    if(!LIVE)document.querySelector('meta[name="robots"]').content='noindex, nofollow';
+    document.addEventListener('keydown',e=>{
+      const quick=document.getElementById('quickBuyModal'),mini=document.getElementById('miniCartDrawer');
+      const active=quick.style.display==='flex'?quick:mini.classList.contains('open')?mini:null;
+      if(e.key==='Escape'){if(active===quick)closeQuickBuy();else if(active===mini)closeMiniCart();else document.getElementById('mobileNav').classList.remove('open');return;}
+      if(e.key!=='Tab'||!active)return;
+      const focusable=[...active.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),a[href]')].filter(el=>el.getClientRects().length);
+      if(!focusable.length){e.preventDefault();return;}
+      const first=focusable[0],last=focusable.at(-1);
+      if(e.shiftKey&&(!active.contains(document.activeElement)||document.activeElement===first)){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&(!active.contains(document.activeElement)||document.activeElement===last)){e.preventDefault();first.focus();}
+    });
+    document.querySelectorAll('.accordion-header').forEach(h=>h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click();}}));
+    // V2.1: filters, comparison and customer advisor.
+    const allVariants=Object.values(productsDB).flatMap(p=>Object.keys(p.prices||{}).map(parseVariant).filter(Boolean));
+    const beds=[...new Set(allVariants.map(v=>v.bed))].sort((a,b)=>{const x=a.split('x').map(Number),y=b.split('x').map(Number);return x[0]-y[0]||x[1]-y[1];});
+    const bedLabel=b=>b.split('x').map(x=>(Number(x)/100).toLocaleString('vi-VN',{maximumFractionDigits:2})+'m').join(' × ');
+    for(const id of ['filterBed','advisorBed','compareBed'])for(const bed of beds){const option=document.createElement('option');option.value=bed;option.textContent=bedLabel(bed);document.getElementById(id).appendChild(option);}
+    for(const t of [...new Set(allVariants.map(v=>v.thickness).filter(Boolean))].sort((a,b)=>a-b)){const option=document.createElement('option');option.value=t;option.textContent=t+' cm';document.getElementById('filterThickness').appendChild(option);}
+    for(const option of document.getElementById('filterThickness').options){if(option.value)document.getElementById('advisorThickness').appendChild(option.cloneNode(true));}
+    for(const id of ['filterBed','filterThickness','filterBudget'])document.getElementById(id).addEventListener('change',renderFilteredProducts);
+    function resetAdvanced(){for(const id of ['filterBed','filterThickness','filterBudget'])document.getElementById(id).value='';}
+    document.getElementById('resetFilters').addEventListener('click',()=>{resetAdvanced();renderFilteredProducts();});
+    function renderCompareTray(){
+      const tray=document.getElementById('compareTray');tray.hidden=!compareIds.length;document.body.classList.toggle('v21-comparing',!!compareIds.length);
+      document.getElementById('compareCount').textContent=compareIds.length+'/3 sản phẩm';
+      document.getElementById('compareNames').textContent=compareIds.map(id=>productsDB[id].name).join(' · ');
+      document.getElementById('openCompare').disabled=compareIds.length<2;
+      const ac=document.getElementById('advisorCompare');ac.disabled=compareIds.length<2;ac.textContent='So sánh mẫu đã chọn ('+compareIds.length+'/3)';
+      document.querySelectorAll('[data-compare-id]').forEach(b=>{const active=compareIds.includes(b.dataset.compareId);b.setAttribute('aria-pressed',active);b.textContent=active?'✓ Đã chọn so sánh':'+ So sánh';});
+    }
+    function toggleCompare(id,size){
+      if(!Object.hasOwn(productsDB,id)||!Object.keys(productsDB[id].prices||{}).length)return;
+      if(compareIds.includes(id)){compareIds.splice(compareIds.indexOf(id),1);compareVariants.delete(id);}
+      else if(compareIds.length>=3){showToast('Chỉ so sánh tối đa 3 sản phẩm.',true);return;}
+      else{compareIds.push(id);if(size&&Object.hasOwn(productsDB[id].prices,size))compareVariants.set(id,size);}
+      renderCompareTray();
+      if(document.getElementById('compareDialog').open){if(compareIds.length<2)document.getElementById('compareDialog').close();else renderCompare();}
+    }
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('[data-compare-id]');if(b){toggleCompare(b.dataset.compareId,b.dataset.compareSize||currentSize);return;}
+      const close=e.target.closest('[data-close-dialog]');if(close)document.getElementById(close.dataset.closeDialog).close();
+      const link=e.target.closest('[data-v21-open]');if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+         e.preventDefault();document.querySelectorAll('dialog[open]').forEach(d=>d.close());openVariant(link.dataset.v21Open,link.dataset.variant||null);
+      }
+    });
+    document.getElementById('clearCompare').addEventListener('click',()=>{compareIds.length=0;compareVariants.clear();renderCompareTray();});
+    function renderCompare(){
+      const bed=document.getElementById('compareBed').value;
+      const columns=compareIds.map(id=>{
+        const p=productsDB[id],sizes=matchingVariants(p,{bed}),size=sizes.includes(compareVariants.get(id))?compareVariants.get(id):sizes[0];
+        if(size)compareVariants.set(id,size);
+        return {id,p,sizes,size};
+      });
+      const comparable=!!bed&&columns.every(c=>c.size);
+      const prices=columns.filter(c=>c.size).map(c=>c.p.prices[c.size]);
+      const lowest=Math.min(...prices);
+      document.getElementById('compareSummary').textContent=comparable?'Cùng kích thước giường '+bedLabel(bed)+' · Chênh lệch giá '+formatPrice(Math.max(...prices)-lowest)+'. Độ dày có thể khác nhau.':'Chọn cùng kích thước giường để đối chiếu giá. Nếu mẫu không có kích thước đó, bảng sẽ không xếp giá.';
+      const row=(label,fn)=>`<tr><th scope="row">${label}</th>${columns.map(c=>'<td>'+fn(c)+'</td>').join('')}</tr>`;
+      document.getElementById('compareResults').innerHTML=`<table class="v21-table"><thead><tr><th scope="col">Tiêu chí</th>${columns.map(({id,p})=>`<th scope="col"><img src="${displayThumb(p.img)}" alt="" width="160" height="120" loading="lazy" decoding="async"><strong>${p.name}</strong><button class="v21-text" data-compare-id="${id}" type="button" aria-label="Bỏ ${p.name} khỏi so sánh">✓ Đã chọn so sánh</button></th>`).join('')}</tr></thead><tbody>
+      ${row('Dòng nệm',c=>categoryLabel(c.p.category))}
+      ${row('Biến thể',c=>c.sizes.length?`<select aria-label="Kích thước ${c.p.name}" data-compare-variant="${c.id}">${c.sizes.map(s=>`<option value="${s}" ${s===c.size?'selected':''}>${s}</option>`).join('')}</select>`:'Không có kích thước này')}
+      ${row('Giá bán',c=>c.size?`<strong class="v21-price">${formatPrice(c.p.prices[c.size])}</strong>`:'—')}
+      ${row('Tiết kiệm',c=>c.size&&c.p.oldPrices?.[c.size]?formatPrice(c.p.oldPrices[c.size]-c.p.prices[c.size]):'—')}
+      ${row('So với giá thấp nhất',c=>comparable?(c.p.prices[c.size]===lowest?'Giá thấp nhất cùng cỡ':'+ '+formatPrice(c.p.prices[c.size]-lowest)):'—')}
+      ${row('Giá gốc',c=>c.size&&c.p.oldPrices?.[c.size]?formatPrice(c.p.oldPrices[c.size]):'—')}
+      ${row('Chiết khấu',c=>c.p.discountPercent!=null?c.p.discountPercent+'%':'—')}
+      ${row('Độ dày',c=>c.size&&parseVariant(c.size)?.thickness?parseVariant(c.size).thickness+' cm':'Chưa có thông tin')}
+      ${row('Bảo hành',c=>{const m=String(c.p.desc||'').match(/bảo hành(?: chính hãng)?(?: lên đến)?\s*(\d+\s*năm)/i);return m?m[1]:'Liên hệ xác nhận';})}
+      ${row('Xem sản phẩm',c=>c.size?`<a class="v21-primary" href="${siteHref(productPath(c.id,c.size))}" data-v21-open="${c.id}" data-variant="${c.size}">Xem chi tiết</a>`:'—')}
+      </tbody></table>`;
+    }
+    document.getElementById('openCompare').addEventListener('click',()=>{
+      if(compareIds.length<2)return;
+      const first=compareVariants.get(compareIds[0]);
+      document.getElementById('compareBed').value=document.getElementById('filterBed').value||(first?parseVariant(first)?.bed:'')||'';
+      renderCompare();document.getElementById('compareDialog').showModal();
+    });
+    document.getElementById('compareBed').addEventListener('change',renderCompare);
+    document.getElementById('compareResults').addEventListener('change',e=>{if(e.target.dataset.compareVariant){const id=e.target.dataset.compareVariant;compareVariants.set(id,e.target.value);renderCompare();document.querySelector('[data-compare-variant="'+id+'"]')?.focus();}});
+    // Only explicit medium-firm wording is used for a catalog-backed comfort match.
+    function comfortEvidence(p,pref){
+      if(pref==='medium')return /độ cứng vừa phải/i.test(p.desc||'');
+      if(pref==='soft')return /cảm giác nằm mềm mại|độ mềm của nệm/i.test(p.desc||'');
+      if(pref==='firm')return /độ cứng cao|nệm cứng chắc/i.test(p.desc||'');
+      return false;
+    }
+    function advisorMatches({bed,budget,category,firmness,thickness,sort}){
+      return Object.entries(productsDB).filter(([id,p])=>!['du-an','phu-kien'].includes(p.category)&&(!category||p.category===category)).map(([id,p])=>{
+        const sizes=matchingVariants(p,{bed,thickness,max:budget,inclusiveMax:true});
+        return {id,p,size:sizes[0],comfort:comfortEvidence(p,firmness)};
+      }).filter(c=>c.size).sort((a,b)=>Number(b.comfort)-Number(a.comfort)||(sort==="discount"?b.p.discountPercent-a.p.discountPercent:0)||a.p.prices[a.size]-b.p.prices[b.size]);
+    }
+    document.getElementById('openAdvisor').addEventListener('click',()=>{
+      const b=document.getElementById('filterBed').value;if(b)document.getElementById('advisorBed').value=b;
+      document.getElementById('advisorDialog').showModal();
+    });
+    document.getElementById('advisorForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const val=id=>document.getElementById(id).value;
+      const opts={bed:val('advisorBed'),budget:val('advisorBudget')==='any'?Infinity:Number(val('advisorBudget')),category:val('advisorCategory'),firmness:val('advisorFirmness'),thickness:val('advisorThickness'),sort:val('advisorSort')};
+      if(!opts.bed||!opts.budget)return;
+      const matches=advisorMatches(opts);
+      const result=document.getElementById('advisorResults');
+      if(matches.length){
+        result.innerHTML=`<h3>${matches.length} mẫu đúng kích thước và ngân sách</h3><p class="v21-note">${opts.firmness?'Ưu tiên mô tả cảm giác nằm phù hợp; vẫn cần nằm thử.':(opts.sort==='discount'?'Sắp xếp theo chiết khấu.':'Sắp xếp theo giá từ thấp.')} Mỗi mẫu hiển thị biến thể phù hợp rẻ nhất.</p><div class="v21-advisor-results">${matches.map(c=>`<article><img src="${displayThumb(c.p.img)}" alt="" width="90" height="90" loading="lazy" decoding="async"><div><strong>${c.p.name}</strong><p>${c.size}</p><span class="v41-advisor-price">${formatPrice(c.p.prices[c.size])}</span>${Number.isFinite(opts.budget)?`<small>Còn ${formatPrice(opts.budget-c.p.prices[c.size])} so với ngân sách</small>`:''}${opts.firmness?`<p><small>${c.comfort?'Mô tả phù hợp cảm giác ưu tiên':'Cần xác nhận cảm giác nằm'}</small></p>`:''}<div class="v41-advisor-controls"><a href="${siteHref(productPath(c.id,c.size))}" data-v21-open="${c.id}" data-variant="${c.size}">Xem chi tiết →</a><button type="button" class="v21-compare-toggle" data-compare-id="${c.id}" data-compare-size="${c.size}" aria-pressed="false">+ So sánh</button></div></div></article>`).join('')}</div>`;
+      }else{
+        const candidates=advisorMatches({...opts,budget:Infinity});
+        const min=candidates.length?Math.min(...candidates.map(c=>c.p.prices[c.size])):null;
+        result.innerHTML=`<div class="v41-callout"><strong>Chưa có mẫu khớp đủ lựa chọn.</strong><p>${min!==null&&Number.isFinite(opts.budget)&&min>opts.budget?'Mức giá thấp nhất đúng kích thước và loại đã chọn là '+formatPrice(min)+'.':'Hãy thử chọn độ dày hoặc dòng nệm khác.'}</p></div>`;
+      }
+      renderCompareTray();
+      result.scrollIntoView({block:'nearest',behavior:'instant'});
+    });
+    document.getElementById('advisorCompare').addEventListener('click',()=>{
+      if(compareIds.length<2)return;
+      document.getElementById('advisorDialog').close();
+      document.getElementById('compareBed').value=document.getElementById('advisorBed').value;
+      renderCompare();document.getElementById('compareDialog').showModal();
+    });
+    // Changing criteria clears stale results until the next explicit search.
+    document.getElementById('advisorForm').addEventListener('change',()=>{document.getElementById('advisorResults').textContent='';});
+    document.getElementById('logoHome').href=siteHref('/');
+    const pages={'/gioi-thieu':'about','/tin-tuc':'blog','/hoi-dap':'faq'};
+    document.querySelectorAll('[data-page]').forEach(a=>{const path=a.dataset.page;a.href=siteHref(path);a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateTo(path,ROUTE_META[path].title,{type:pages[path]});});});
+    document.querySelectorAll('[data-category-page]').forEach(a=>{const cat=a.dataset.categoryPage;a.href=siteHref('/danh-muc/'+cat);a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateTo('/danh-muc/'+cat,categoryLabel(cat),{type:'category',category:cat});});});
+    function openTrackingSettings(){document.getElementById('allowAnalytics').checked=analyticsAllowed;document.getElementById('allowMarketing').checked=marketingAllowed;document.getElementById('trackingDialog').showModal();}
+    function saveTrackingChoice(a,m){
+      const wasA=analyticsAllowed,wasM=marketingAllowed;analyticsAllowed=a;marketingAllowed=m;choiceSaved=true;
+      try{localStorage.setItem(CONSENT_KEY,JSON.stringify({analytics:a,marketing:m}));}catch(e){}
+      initTracking();document.getElementById('trackingBanner').hidden=true;
+      if(document.getElementById('trackingDialog').open)document.getElementById('trackingDialog').close();
+      if(a&&!wasA)gtag('event','page_view',{page_title:document.title,page_location:SEO_BASE+canonicalPath(getCleanPath())});
+      if(m&&!wasM&&typeof fbq!=='undefined')fbq('track','PageView');
+    }
+    if(LIVE){document.getElementById('trackingSettings').hidden=false;document.getElementById('trackingBanner').hidden=choiceSaved;}
+    for(const id of ['trackingSettings','trackingBannerOpen'])document.getElementById(id).addEventListener('click',openTrackingSettings);
+    for(const id of ['trackingReject','trackingBannerReject'])document.getElementById(id).addEventListener('click',()=>saveTrackingChoice(false,false));
+    document.getElementById('trackingSave').addEventListener('click',()=>saveTrackingChoice(document.getElementById('allowAnalytics').checked,document.getElementById('allowMarketing').checked));
+    renderFilteredProducts(); renderFlashSale(); loadRouteFromPath(); updateCartCount(); pageTracking();
+    if(cartUpdated){saveCart();showToast("Giá trong giỏ đã được cập nhật theo bảng giá mới.",true);}
+
