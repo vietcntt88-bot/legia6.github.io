@@ -1,0 +1,18 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'none'; object-src 'none'; form-action 'none'
+/assets/style.2bd7971f51.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/app.e0cff4ff67.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/media/*
+  Cache-Control: public, max-age=86400
+/assets/fonts/*
+  Cache-Control: public, max-age=86400
+/gio-hang/*
+  X-Robots-Tag: noindex, nofollow
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
