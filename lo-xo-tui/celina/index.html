@@ -29,13 +29,36 @@
     
     <script>
       const LIVE = location.protocol === 'https:' && ['legia.pro.vn','www.legia.pro.vn'].includes(location.hostname);
+      // Chỉ số bán hàng chỉ thuộc tên miền thật. Chế độ thử giới hạn ở thẻ hiện tại.
+      const staffTest=(()=>{
+        if(!LIVE)return false;
+        const flag=new URLSearchParams(location.search).get('lg_test');
+        try{
+          if(flag==='1')sessionStorage.setItem('lg-check-61','1');
+          if(flag==='0')sessionStorage.removeItem('lg-check-61');
+          return sessionStorage.getItem('lg-check-61')==='1';
+        }catch{return flag==='1';}
+      })();
+      const skipStats=!LIVE||staffTest||document.querySelector('meta[name="legia-route"]')?.content==='/404.html'||
+        /(?:googlebot|bingbot|applebot|ahrefsbot|semrushbot|gptbot|facebookexternalhit|meta-externalagent|pagespeed insights|chrome-lighthouse|headlesschrome|crawler|spider|yandexbot|bytespider|petalbot|chatgpt-user)/i.test(navigator.userAgent);
+      // Cloudflare injects its own RUM code. Do not add another beacon.
+      // Suppress RUM uploads on test/error pages and after explicit refusal.
+      function limitRum(){
+        if(document.getElementById('lg-no-rum'))return;
+        const policy=document.createElement('meta');
+        policy.id='lg-no-rum';
+        policy.httpEquiv='Content-Security-Policy';
+        policy.content='connect-src https://formspree.io https://*.formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.facebook.com https://*.facebook.net';
+        document.head.appendChild(policy);
+      }
       const FILE_PREVIEW = location.protocol === 'file:';
       const CONSENT_KEY='legia-tracking-choice-v22';
       let analyticsAllowed=false,marketingAllowed=false,gaStarted=false,pixelStarted=false,choiceSaved=false;
       window.dataLayer=window.dataLayer||[];
-      function gtag(){if(LIVE&&analyticsAllowed)dataLayer.push(arguments);}
+      function gtag(){if(!skipStats&&analyticsAllowed)dataLayer.push(arguments);}
       function initTracking(){
-        if(!LIVE)return;
+        if(skipStats)return;
+        if(choiceSaved&&!analyticsAllowed)limitRum();
         window['ga-disable-G-LVZB8N6LBT']=!analyticsAllowed;
         if(analyticsAllowed&&!gaStarted){
           gaStarted=true;const ga=document.createElement('script');ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id=G-LVZB8N6LBT';document.head.appendChild(ga);
@@ -47,10 +70,11 @@
           fbq('consent','grant');fbq('init','2046389759421110');
         } else if(pixelStarted&&typeof fbq!=='undefined')fbq('consent',marketingAllowed?'grant':'revoke');
       }
-      if(LIVE){
+      if(LIVE&&skipStats)limitRum();
+      if(!skipStats){
         try{const c=JSON.parse(localStorage.getItem(CONSENT_KEY));if(c&&typeof c.analytics==='boolean'&&typeof c.marketing==='boolean'){analyticsAllowed=c.analytics;marketingAllowed=c.marketing;choiceSaved=true;}}catch(e){}
         initTracking();
-      }else{
+      }else if(!LIVE){
         document.querySelector('meta[name="robots"]').content='noindex, nofollow';
       }
     </script>
@@ -61,7 +85,7 @@
 
 
 
-    <link rel="stylesheet" href="../../assets/style.fc11757322.css">
+    <link rel="stylesheet" href="../../assets/style.71ca54eed7.css">
 <meta property="og:locale" content="vi_VN"><script type="application/ld+json" id="breadcrumb-schema">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://legia.pro.vn/"},{"@type":"ListItem","position":2,"name":"Lò xo túi","item":"https://legia.pro.vn/danh-muc/lo-xo-tui/"},{"@type":"ListItem","position":3,"name":"NỆM LÒ XO TÚI CELINA","item":"https://legia.pro.vn/lo-xo-tui/celina/"}]}</script><script type="application/ld+json" id="dynamic-product-schema">{"@context":"https://schema.org/","@type":"Product","name":"Nệm lò xo túi Celina","image":["https://legia.pro.vn/assets/media/2a3822cb2cbd91.webp"],"description":"Nệm lò xo túi Celina dày 24 cm, có lớp mút mềm và thoáng ở bề mặt. Các lò xo hoạt động độc lập, giúp hạn chế rung động truyền sang phía người nằm bên cạnh.","offers":{"@type":"Offer","url":"https://legia.pro.vn/lo-xo-tui/celina/","priceCurrency":"VND","price":4069000,"itemCondition":"https://schema.org/NewCondition","seller":{"@id":"https://legia.pro.vn/#store"}},"@id":"https://legia.pro.vn/lo-xo-tui/celina/#product","url":"https://legia.pro.vn/lo-xo-tui/celina/"}</script>
     <meta name="google-site-verification" content="kCiG0NiM87_Xs3mBnO-tWczZwOq0j3JMQdvhXKNDXFU" />
 </head>
@@ -428,12 +452,15 @@
 </footer>
 <dialog id="trackingDialog" class="v21-dialog" aria-labelledby="trackingTitle">
   <div class="v21-dialog-head"><h2 id="trackingTitle">Tùy chọn quyền riêng tư</h2><button type="button" class="v21-close" data-close-dialog="trackingDialog" aria-label="Đóng">×</button></div>
-  <p>Giỏ hàng và chức năng đặt hàng không phụ thuộc vào đo lường. Bạn có thể cho phép hoặc từ chối hai mục tùy chọn dưới đây.</p>
-  <label class="v22-choice"><input type="checkbox" id="allowAnalytics"> Đo lường truy cập (Google Analytics)</label>
+  <p>Bạn vẫn có thể đặt hàng khi từ chối. Cloudflare thống kê lưu lượng tổng hợp. Bạn có thể đổi lựa chọn ở chân trang.</p>
+  <label class="v22-choice"><input type="checkbox" id="allowAnalytics"> Đo lượt xem và thao tác mua sắm (Google Analytics)</label>
   <label class="v22-choice"><input type="checkbox" id="allowMarketing"> Đo lường quảng cáo (Meta Pixel)</label>
   <div class="v22-actions"><button type="button" id="trackingReject" class="v21-outline">Chỉ dùng thiết yếu</button><button type="button" id="trackingSave" class="v21-primary">Lưu lựa chọn</button></div>
 </dialog>
-<div id="trackingBanner" class="v22-consent" hidden><div><strong>Quyền riêng tư của bạn</strong><p>Bạn có thể chọn có cho phép đo lường truy cập và quảng cáo hay không.</p></div><button type="button" class="v21-outline" id="trackingBannerReject">Từ chối</button><button type="button" class="v21-primary" id="trackingBannerOpen">Tùy chọn</button></div>
+<div id="trackingBanner" class="v22-consent" role="region" aria-label="Quyền riêng tư" hidden>
+  <p class="lg-consent-copy">Cho phép Google Analytics đo lượt xem và thao tác mua sắm? Bạn vẫn đặt hàng được nếu từ chối.</p>
+  <div class="lg-choices"><button type="button" id="trackingBannerReject">Từ chối</button><button type="button" id="trackingBannerOpen" aria-haspopup="dialog">Tùy chọn</button><button type="button" id="trackingAccept">Cho phép</button></div>
+</div>
 
 <!-- MODALS CHÍNH SÁCH (Giữ nguyên như file cũ của bạn) -->
 <dialog id="policy-bao-mat" class="policy-modal" aria-labelledby="policy-title-bao-mat"><div class="policy-content"><button type="button" class="policy-close" aria-label="Đóng chính sách" onclick="closePolicy('bao-mat')">&times;</button><h2 id="policy-title-bao-mat">CHÍNH SÁCH BẢO MẬT THÔNG TIN</h2><p><em>Cập nhật lần cuối: 10/11/2026</em></p><h3>1. THÔNG TIN CHỦ SỞ HỮU</h3><p><strong>HỘ KINH DOANH NỆM LÊ GIA</strong><br>Mã số thuế: 049088001414<br>Địa chỉ: 123 Bùi Trang Chước, Phường Hòa Xuân, TP. Đà Nẵng<br>Hotline: 0905 513 984<br>Email: nemlegia9288@gmail.com</p><h3>2. MỤC ĐÍCH THU THẬP THÔNG TIN</h3><ul><li>Xử lý và giao hàng các đơn hàng.</li><li>Liên hệ xác nhận đơn hàng và thông báo tình trạng giao hàng.</li><li>Hỗ trợ khách hàng giải đáp thắc mắc, khiếu nại.</li><li>Gửi thông tin khuyến mãi, ưu đãi (nếu khách đồng ý).</li><li>Cải thiện chất lượng dịch vụ và trải nghiệm mua sắm.</li></ul><h3>3. PHẠM VI THU THẬP THÔNG TIN</h3><ul><li>Họ và tên</li><li>Số điện thoại</li><li>Địa chỉ giao hàng</li><li>Email (nếu có)</li><li>Lịch sử mua hàng</li></ul><h3>4. PHẠM VI SỬ DỤNG THÔNG TIN</h3><p>Chúng tôi cam kết <strong>không bán, trao đổi hoặc cho thuê</strong> thông tin cá nhân của quý khách cho bên thứ ba. Chỉ cung cấp khi có yêu cầu từ cơ quan pháp luật.</p><h3>5. THỜI GIAN LƯU TRỮ</h3><p>Thông tin được lưu trữ trong suốt quá trình hoạt động hoặc đến khi khách hàng yêu cầu xóa.</p><h3>6. QUYỀN CỦA KHÁCH HÀNG</h3><ul><li>Yêu cầu cung cấp bản sao thông tin đang lưu trữ.</li><li>Yêu cầu chỉnh sửa, cập nhật thông tin.</li><li>Yêu cầu xóa thông tin (trừ khi pháp luật yêu cầu).</li></ul><p>Liên hệ qua hotline 0905 513 984 hoặc email: <strong>nemlegia9288@gmail.com</strong> để thực hiện các quyền trên.</p><h3>7. CAM KẾT BẢO MẬT</h3><ul><li>Áp dụng biện pháp kỹ thuật và quản lý để bảo vệ thông tin.</li><li>Mọi thông tin thanh toán qua cổng trung gian đều được mã hóa SSL.</li></ul><h3>8. LIÊN HỆ</h3><p>Nếu có thắc mắc hoặc khiếu nại về bảo mật, vui lòng liên hệ:</p><ul><li><strong>Hotline:</strong> 0905 513 984</li><li><strong>Email:</strong> nemlegia9288@gmail.com</li><li><strong>Địa chỉ:</strong> 123 Bùi Trang Chước, Phường Hòa Xuân, TP. Đà Nẵng</li></ul></div></dialog>
@@ -489,6 +516,6 @@
     </a>
 </div>
 
-<script defer src="../../assets/app.7c9a05fee8.js"></script>
+<script defer src="../../assets/app.768b52b671.js"></script>
 </body>
 </html>
