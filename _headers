@@ -4,7 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: frame-ancestors 'self'; base-uri 'none'; object-src 'none'; form-action 'none'
-/assets/style.71ca54eed7.css
+/assets/style.1d84140857.css
   Cache-Control: public, max-age=31536000, immutable
 /assets/app.768b52b671.js
   Cache-Control: public, max-age=31536000, immutable
